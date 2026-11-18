@@ -2,6 +2,8 @@
 
 The examples are published in the fork `3esmit/lez-programs`: four branches organized by Token capability and ten original preserved snapshots. The base remains `refactor/lez-v0.4.x`, commit `4c0b8c7dbe7a3b4ad2e33ab08f16299ed0e0fe01`. None changes the LEZ runtime.
 
+See the [concrete examples and code](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Concrete-Examples) for diagrams with test amounts and failure cases.
+
 ## Published Branches for comparison
 
 | Branch | Content | Tests passed |

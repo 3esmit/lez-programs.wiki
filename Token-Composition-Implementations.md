@@ -8,6 +8,8 @@ Status:Reorganized branches validated and published on 16/11/2026. See [current 
 
 The [General index](https://github.com/3esmit/lez-programs/wiki/Token-Composition) also includes callback, original continuations, composition, redemption, and batch/permissions.
 
+See the [concrete examples and code](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Concrete-Examples) for diagrams with test amounts and failure cases.
+
 ## Contract of the two examples
 
 In payment, the user starts with 1,000 tokens. The operation receives 100, pays 60 to the payee, burns 10 and returns 30 to the user. The default external result is: user 930, beneficiary 60, vault 0 and supply 990.
