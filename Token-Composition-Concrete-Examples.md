@@ -7,9 +7,13 @@ Follow the same payment and redemption through the implemented prototypes. Each 
 
 Each example starts from its own test fixture. Amounts describe application state. Fees and transaction counters follow the runtime rules. The fixtures use public actors and guests in development mode. The redemption example illustrates an AMM operation with live vault balances. PR 488 uses recorded reserves and locks a minimum number of shares. See the [implementation notes](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Implementations) and the [AMM port](https://github.com/logos-blockchain/lez-programs/pull/488).
 
+The AMM PRs apply these patterns to the pool API. See the [AMM implementations](#amm-implementations-in-the-fork) and the [comparison table](https://github.com/3esmit/lez-programs/wiki/AMM-Alternatives-Comparison).
+
 ## 1. Actor workflow
 
 **Implementation code** · [Actor workflow](https://github.com/3esmit/lez-programs/blob/6ccf1f0b796850759ec8238f9fa066a82e406cd8/programs/token/examples/actor_workflow/src/receiver.rs)
+
+The AMM uses this continuation model in [baseline PR #11](https://github.com/3esmit/lez-programs/pull/11).
 
 The payer authorizes 100 tokens. The processor saves the request and checks the sender of each state reply. It then distributes the tokens and checks the final state. The current Token Program supports this flow.
 
@@ -107,6 +111,8 @@ sequenceDiagram
 
 **Implementation code** · [Proportional redemption](https://github.com/3esmit/lez-programs/blob/6ccf1f0b796850759ec8238f9fa066a82e406cd8/programs/token/examples/redemption/src/redemption.rs)
 
+The AMM removal uses recorded reserves and current LP supply. See [baseline PR #11](https://github.com/3esmit/lez-programs/pull/11) and the [AMM amounts below](#liquidity-removal-with-recorded-reserves).
+
 The user authorizes a burn of 100 shares. The processor reads both vaults and the share supply. It multiplies each vault balance by the fraction of shares to burn and rounds down. It checks the user’s minimums before it moves tokens.
 
 ```mermaid
@@ -136,6 +142,8 @@ sequenceDiagram
 
 **Implementation code** · [Payment app](https://github.com/3esmit/lez-programs/blob/6ccf1f0b796850759ec8238f9fa066a82e406cd8/programs/token/examples/candidate_plans/src/payment.rs), [Redemption app](https://github.com/3esmit/lez-programs/blob/6ccf1f0b796850759ec8238f9fa066a82e406cd8/programs/token/examples/candidate_plans/src/redemption.rs)
 
+The AMM version adds exact quotes for both swaps and both liquidity changes. See [client quote PR #12](https://github.com/3esmit/lez-programs/pull/12).
+
 The client proposes a redemption of 100 shares for 100 A and 200 B. The app reads current Token state and checks the formula. During the test, a separate deposit adds 500 A after the client makes the plan.
 
 ```mermaid
@@ -158,6 +166,8 @@ sequenceDiagram
 ## 7. Conditional commands in Token
 
 **Implementation code** · [Payment app](https://github.com/3esmit/lez-programs/blob/c12fcc2db45f76e180fc2710dc7262f34489cb02/programs/token/examples/conditional_commands/src/payment.rs), [Redemption app](https://github.com/3esmit/lez-programs/blob/c12fcc2db45f76e180fc2710dc7262f34489cb02/programs/token/examples/conditional_commands/src/redemption.rs), [Conditional Token commands](https://github.com/3esmit/lez-programs/blob/c12fcc2db45f76e180fc2710dc7262f34489cb02/programs/token/src/conditional.rs)
+
+The AMM version checks Token conditions across nine operations. See [checked Token PR #15](https://github.com/3esmit/lez-programs/pull/15).
 
 Use the same stale plan. The app checks the formula from the proposed values. In this version, the extended Token Program checks each expected value as it applies the plan.
 
@@ -184,6 +194,8 @@ sequenceDiagram
 
 **Implementation code** · [Payment app](https://github.com/3esmit/lez-programs/blob/6ccf1f0b796850759ec8238f9fa066a82e406cd8/programs/token/examples/bounded_policy/src/payment.rs), [Redemption app](https://github.com/3esmit/lez-programs/blob/6ccf1f0b796850759ec8238f9fa066a82e406cd8/programs/token/examples/bounded_policy/src/redemption.rs), [Policy interpreter](https://github.com/3esmit/lez-programs/blob/6ccf1f0b796850759ec8238f9fa066a82e406cd8/programs/token/examples/bounded_policy/src/policy.rs)
 
+The AMM version accepts the canonical AMM result for each policy output. See [bounded policy PR #14](https://github.com/3esmit/lez-programs/pull/14).
+
 The owner installs a short list of approved calculation steps. In the test, the policy proposes 20 for payment, 10 for burning, and 70 for refund. The app checks those outputs before it moves tokens.
 
 ```mermaid
@@ -203,6 +215,8 @@ flowchart LR
 ## 9. Reusable coordinator
 
 **Implementation code** · [Payment app](https://github.com/3esmit/lez-programs/blob/6ccf1f0b796850759ec8238f9fa066a82e406cd8/programs/token/examples/script_coordinator/src/payment.rs), [Redemption app](https://github.com/3esmit/lez-programs/blob/6ccf1f0b796850759ec8238f9fa066a82e406cd8/programs/token/examples/script_coordinator/src/redemption.rs), [Coordinator library](https://github.com/3esmit/lez-programs/blob/6ccf1f0b796850759ec8238f9fa066a82e406cd8/programs/token/examples/script_coordinator/src/coordinator.rs)
+
+The AMM version shares read and completion steps across nine operations. See [coordinator PR #16](https://github.com/3esmit/lez-programs/pull/16).
 
 The program builds a list of typed steps. The coordinator saves the current step and the expected reply. For a redemption of 100 shares, it reads the same state and calculates the same outputs as the separate redemption app.
 
@@ -265,6 +279,8 @@ stateDiagram-v2
 
 **Implementation code** · [Callback receiver](https://github.com/3esmit/lez-programs/blob/71357ea38b0e43298496c96a3a2ad2f0bac1c02a/programs/token/examples/atomic_callback/src/receiver.rs), [Atomic transfer in Token](https://github.com/3esmit/lez-programs/blob/71357ea38b0e43298496c96a3a2ad2f0bac1c02a/programs/token/src/atomic_transfer.rs)
 
+The AMM version supports both swap modes and liquidity adds. See [deposit callback PR #13](https://github.com/3esmit/lez-programs/pull/13).
+
 The payer authorizes a transfer of 100. Token credits the vault and sends the app a notice. The app checks the sender and uses its vault to pay 60, burn 10, and return 30.
 
 ```mermaid
@@ -319,6 +335,87 @@ flowchart TD
 ```
 
 **Result.** After the first spend, the payer holds 930 and the beneficiary holds 60. The remaining burn limit is zero. The next spend pays another 20. The rejected spend leaves the payer at 910 and the beneficiary at 80. The two successful spends omit the owner’s credential. If the transaction includes that credential, ordinary Token commands can use the owner’s broader authority.
+
+## AMM implementations in the fork
+
+These six PRs apply the patterns to the AMM API. Every branch provides the original 12 public messages. Coverage counts the messages that use the alternative or have an optional route for it. Each PR explains the remaining original routes. The comparison page covers efficiency, simplicity, privacy, portability, reuse, and overall fit. [AMM comparison](https://github.com/3esmit/lez-programs/wiki/AMM-Alternatives-Comparison)
+
+| AMM PR | Related example | Alternative coverage | Implementation and tests |
+| --- | --- | --- | --- |
+| [#11 — Exact PR #488 baseline](https://github.com/3esmit/lez-programs/pull/11) | Actor workflow and proportional redemption | All 12 use the baseline | [AMM reads](https://github.com/3esmit/lez-programs/blob/3e93f62520f9cc606ed67b82b38b87519e3bd30c/programs/amm/src/reads.rs) · [AMM tests](https://github.com/3esmit/lez-programs/blob/3e93f62520f9cc606ed67b82b38b87519e3bd30c/programs/integration_tests/tests/amm.rs) |
+| [#12 — Client quote](https://github.com/3esmit/lez-programs/pull/12) | Client plan with current Token | 4 of 12 | [Quote types](https://github.com/3esmit/lez-programs/blob/4bff44d61ca7682e402e3f65a71ba6379ca5bcce/programs/amm/core/src/message.rs) · [AMM tests](https://github.com/3esmit/lez-programs/blob/4bff44d61ca7682e402e3f65a71ba6379ca5bcce/programs/integration_tests/tests/amm.rs) |
+| [#13 — Atomic deposit callback](https://github.com/3esmit/lez-programs/pull/13) | Atomic transfer callback | 3 of 12 | [Deposit handling](https://github.com/3esmit/lez-programs/blob/ad002a9678d721c3656a7b4ad52b12c180a5d70c/programs/amm/src/deposit.rs) · [AMM tests](https://github.com/3esmit/lez-programs/blob/ad002a9678d721c3656a7b4ad52b12c180a5d70c/programs/integration_tests/tests/amm.rs) |
+| [#14 — Bounded policy](https://github.com/3esmit/lez-programs/pull/14) | Bounded calculation policy | 7 of 12 | [Policy interpreter](https://github.com/3esmit/lez-programs/blob/df37f279b7a506a22274a78e33832d23dfa2e14b/programs/amm/core/src/policy.rs) · [AMM tests](https://github.com/3esmit/lez-programs/blob/df37f279b7a506a22274a78e33832d23dfa2e14b/programs/integration_tests/tests/amm.rs) |
+| [#15 — Checked Token](https://github.com/3esmit/lez-programs/pull/15) | Conditional commands in Token | 9 of 12 | [AMM conditions](https://github.com/3esmit/lez-programs/blob/c5f32b449e311c252fed361c0424f837d24afe5b/programs/amm/src/checked.rs) · [AMM tests](https://github.com/3esmit/lez-programs/blob/c5f32b449e311c252fed361c0424f837d24afe5b/programs/integration_tests/tests/amm.rs) |
+| [#16 — Shared coordinator](https://github.com/3esmit/lez-programs/pull/16) | Reusable coordinator | 9 of 12 | [AMM coordinator](https://github.com/3esmit/lez-programs/blob/444d5788ca0f2b33bd9d5d74e9c0da8d17db5744/programs/amm/src/coordinator.rs) · [AMM tests](https://github.com/3esmit/lez-programs/blob/444d5788ca0f2b33bd9d5d74e9c0da8d17db5744/programs/integration_tests/tests/amm.rs) |
+
+### Liquidity removal with recorded reserves
+
+Start with recorded reserves of 1,000,000 A and 2,000,000 B and a current LP supply of 1,414,213. The user authorizes a burn of 10,000 LP shares. Each payout uses `floor(shares_to_burn * recorded_reserve / current_lp_supply)`. The payouts are 7,071 A and 14,142 B. The minimum LP lock remains in place.
+
+```mermaid
+flowchart LR
+    I["Recorded reserves 1000000 A and 2000000 B"]
+    L["Current LP supply 1414213"]
+    C["Calculate outputs for 10000 LP shares"]
+    V["Check user limits and authorization"]
+    S["Burn 10000 LP and pay 7071 A plus 14142 B"]
+    I --> C
+    L --> C
+    C --> V --> S
+```
+
+| Route | What this example demonstrates |
+| --- | --- |
+| Baseline #11 | The AMM reads holdings and current LP supply, checks limits, and settles the calculated payouts. |
+| Client quote #12 | The request also fixes the reserve values, LP supply, and both payouts. A separate LP burn after quotation makes the old quote fail. |
+| Bounded policy #14 | The policy must produce the same 7,071 A and 14,142 B. The AMM checks the result against its proportional formula. |
+| Checked Token #15 | Token checks exact holdings and LP supply during settlement. A separate unsynced donation of 500 A makes the old vault condition fail. A new condition can keep the same payouts. |
+| Coordinator #16 | The shared helper authenticates the read replies and completes settlement for the same request and payouts. |
+
+The generic redemption example above uses live vault balances for its payout formula. The AMM uses recorded reserves. An unsynced donation stays above the recorded reserve until `SyncReserves` adopts it. A separate LP burn changes the supply that the AMM uses. [Removal calculation](https://github.com/3esmit/lez-programs/blob/3e93f62520f9cc606ed67b82b38b87519e3bd30c/programs/amm/src/remove.rs) · [Donation and quote test](https://github.com/3esmit/lez-programs/blob/c5f32b449e311c252fed361c0424f837d24afe5b/programs/integration_tests/tests/amm.rs#L983)
+
+### A swap funded by an atomic callback
+
+Start again from recorded reserves of 1,000,000 A and 2,000,000 B. With a swap fee of 30 basis points, an exact output of 500 B requires 252 A. The exact-output formula rounds up at both steps. The client sends `TransferAndCallAtomic` with 252 A and an encoded `FundedDeposit::SwapExactOutput` request. [Swap formula](https://github.com/3esmit/lez-programs/blob/ad002a9678d721c3656a7b4ad52b12c180a5d70c/programs/amm/core/src/lib.rs) · [Callback test](https://github.com/3esmit/lez-programs/blob/ad002a9678d721c3656a7b4ad52b12c180a5d70c/programs/integration_tests/tests/amm.rs#L478)
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant T as Token actors
+    participant A as AMM pool
+    participant C as AMM config
+    participant O as Oracle
+    U->>T: Transfer 252 A with exact-output callback data
+    T->>T: Credit the pool vault with 252 A
+    T->>A: Send authenticated deposit receipt
+    A->>C: Request config
+    C-->>A: Reply with config
+    A->>T: Request required Token state
+    T-->>A: Reply with authenticated state
+    A->>A: Check required input is 252 A and within maximum
+    A->>T: Pay 500 B and apply any protocol fee
+    A->>A: Update recorded reserves
+    A->>O: Update price
+    A->>A: Complete AMM operation
+    T->>T: Acknowledge after the callback subtree completes
+    T->>T: Require acknowledgment before transfer completion
+```
+
+The destination Token actor sends the acknowledgment after the callback subtree completes. The AMM does not send this acknowledgment directly. [Token callback ordering](https://github.com/3esmit/lez-programs/blob/ad002a9678d721c3656a7b4ad52b12c180a5d70c/programs/token/src/atomic_transfer.rs)
+
+If the required input changes before execution, the old funded amount fails and the transaction rolls back its application effects. The same callback branch supports exact-input swaps and liquidity adds. For an add at this reserve ratio, caps of 10,000 A and 25,000 B produce deposits of 10,000 A and 20,000 B. Either side can fund the callback. The other holding must authorize its debit, and the AMM reads current LP supply before minting. [PR #13](https://github.com/3esmit/lez-programs/pull/13) · [Liquidity add test](https://github.com/3esmit/lez-programs/blob/ad002a9678d721c3656a7b4ad52b12c180a5d70c/programs/integration_tests/tests/amm.rs#L573)
+
+### Run an AMM comparison
+
+Use the branch in the selected PR. Each branch includes the `amm` integration target.
+
+```sh
+RISC0_DEV_MODE=1 cargo +1.94.0 test -p integration_tests --test amm
+```
+
+The recorded tests use real AMM and Token guests with a recording oracle. They run in development mode. Each PR includes its test counts and validation limits. [Compared revisions and limits](https://github.com/3esmit/lez-programs/wiki/AMM-Alternatives-Comparison#compared-revisions)
+
 
 ## Compare both cases
 

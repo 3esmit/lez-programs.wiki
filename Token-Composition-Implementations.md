@@ -10,6 +10,8 @@ The [Token example catalog](https://github.com/3esmit/lez-programs/wiki/Token-Co
 
 See the [concrete examples and code](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Concrete-Examples) for diagrams with test amounts and failure cases.
 
+See the [AMM comparison table](https://github.com/3esmit/lez-programs/wiki/AMM-Alternatives-Comparison) for the five alternatives and their scope. The [concrete AMM examples](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Concrete-Examples#amm-implementations-in-the-fork) link all six fork PRs and their code.
+
 ## Contract of the two examples
 
 In payment, the user starts with 1,000 tokens. The operation receives 100, pays 60 to the payee, burns 10 and returns 30 to the user. The default external result is: user 930, beneficiary 60, vault 0 and supply 990.

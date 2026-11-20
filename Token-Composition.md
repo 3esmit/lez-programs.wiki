@@ -6,6 +6,8 @@ The examples are published in the fork `3esmit/lez-programs`: four branches orga
 
 See the [concrete examples and code](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Concrete-Examples) for diagrams with test amounts and failure cases.
 
+See the [AMM comparison table](https://github.com/3esmit/lez-programs/wiki/AMM-Alternatives-Comparison) for the five alternatives and their scope. The [concrete AMM examples](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Concrete-Examples#amm-implementations-in-the-fork) link all six fork PRs and their code.
+
 ## Published Branches for comparison
 
 | Branch | Content | Tests passed |
