@@ -6,6 +6,9 @@ How do programs on LEZ 0.4.x read another actor’s state, authorize a transfer,
 
 The public AMM uses messages to read reserves and LP supply before it settles a swap or liquidity change. Start with the original flow, then compare the five alternatives. Each pull request describes the AMM messages it covers and links to the implementation.
 
+- [AMM comparison table](https://github.com/3esmit/lez-programs/wiki/AMM-Alternatives-Comparison) compares efficiency, simplicity, privacy, portability, reuse, and overall fit.
+- [Concrete AMM examples](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Concrete-Examples#amm-implementations-in-the-fork) connect all six PRs to code, tests, and worked amounts.
+
 | What to compare | Fork pull requests |
 | --- | --- |
 | How the AMM resumes after a reply | [Original flow from upstream PR #488](https://github.com/3esmit/lez-programs/pull/11) · [Shared coordinator](https://github.com/3esmit/lez-programs/pull/16) |
