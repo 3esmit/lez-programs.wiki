@@ -68,6 +68,7 @@ Among these six snapshots, only `feat/token-conditional-commands` changes Token.
 
 ## Runtime research and proposals
 
+- [SPEL design proposal for LEZ 0.4.x actors](https://github.com/3esmit/lez-programs/wiki/SPEL-Actor-Composition-for-LEZ-0-4-x). Six AMM pull requests illustrate the proposed codec, transaction planner, simulation reports, and guest helpers.
 - [In-depth research and recommendation](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Research): plans conditional, limited addon, intents, scripts, ledger/netting, receipts, calculus tests, native resources, post-conditions and recoverable faults.
 - [Application study, Token and SDK](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Application-Models).
 - [Study of external models](https://github.com/3esmit/lez-programs/wiki/Token-Composition-External-Models).
