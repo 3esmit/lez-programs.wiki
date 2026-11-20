@@ -1,6 +1,6 @@
-# SPEL support for LEZ 0.4.x actor composition
+# SPEL actor composition for LEZ v0.4.0-rc3
 
-**Design proposal · 20 November 2026**
+**Developer guide and design proposal · 20 November 2026**
 
 To prepare an AMM request, SPEL must identify the exact message bytes and every actor the operation needs. A valid message can still reach the wrong program or carry an expired quote.
 
@@ -8,15 +8,17 @@ Start with one Borsh codec and one public transaction planner. Add a compatibili
 
 Use the AMM coordinator as the guest reference. Nine routes share its reply and settlement checks. All 12 original messages keep their wire format. The coordinator uses the existing Token Program and LEZ runtime. [PR #16][coordinator-pr] · [Coordinator code][coordinator] · [PR #11 baseline][baseline]
 
+For a working command, start with the [administrator change](#preview-an-amm-message-today). For the proposed interface, see the [annotation catalog](#proposed-spel-annotations) and [checked-removal walkthrough](#follow-a-checked-removal-from-the-wallet-to-the-actors).
+
 ## Scope and revisions
 
 | Component | Revision under review | Use |
 | --- | --- | --- |
 | SPEL | `logos-co/spel`, branch `refactor/lez-v0.4.x`, commit `c90ca0bc` | This branch targets LEZ 0.4.x. The SPEL packages identify as `0.7.0`. |
-| LEZ | `v0.4.0-rc3`, commit `bafd07be` | The SPEL CLI and core library pin this runtime. Test this pair first. |
+| LEZ | `v0.4.0-rc3`, commit `bafd07be` | The SPEL CLI and core library pin this [release candidate][rc3-release]. |
 | AMM | Fork PR #11 mirrors upstream PR #488 at `3e93f625`. PRs #12–#16 each compare an alternative with that baseline. | The fork tests use SPEL `dbb6aec` for IDL generation and LEZ `616256b9` for execution. |
 
-The AMM results below come from guest integration tests in development mode. The proposed SPEL interfaces still need implementation. Run the fixtures on rc3 before claiming equivalent behavior. Test each later 0.4.x runtime in CI before declaring support. The cost comparison also remains open. [SPEL branch][spel-branch] · [CLI pin][spel-cli-manifest] · [Core pin][spel-core-manifest] · [AMM SPEL pin][amm-lock] · [AMM runtime pin][amm-runtime-lock]
+The fork examples below retain their original guest results. On rc3, the aligned AMM at `c8c7b34b` passed 16 guest integration tests with the real TWAP oracle and clock. These used development mode. A native rc3 harness ran 116 scenarios across the six fork variants. All passed. The count includes shared cases. The harness supplied authorization and used the fixture’s recording oracle. Equivalent guest runs for each fork still remain open. The SPEL planning annotations and dedicated simulation commands are proposals. Cost comparisons remain open. [rc3 AMM suite][rc3-amm-tests] [SPEL branch][spel-branch] · [CLI pin][spel-cli-manifest] · [Core pin][spel-core-manifest] · [AMM SPEL pin][amm-lock] · [AMM runtime pin][amm-runtime-lock]
 
 ## What SPEL supports today
 
@@ -29,6 +31,165 @@ The AMM results below come from guest integration tests in development mode. The
 | Client generation | The workspace excludes `spel-client-gen`. Its generator expects instruction-based IDL and account lists. | An actor client needs the message bytes, a participant plan, and access to the wallet. |
 
 For these behaviors, see the [guest overview][spel-readme], [IDL schema][idl-schema], [IDL generator][idl-gen], [actor planner][send-plan], [send results][send-outcomes], and [generator status][client-status].
+
+## Preview an AMM message today
+
+Suppose the current administrator wants to hand control to a new account. Three addresses appear in the request. Only the current administrator authorizes the change. The config actor stores it. The new administrator’s address is a value in the message. This small operation shows why a wallet needs more information than a list of addresses. [AMM message definition][amm-messages]
+
+Use SPEL at `c90ca0bc` from the program repository root. Set `ADMIN`, `CONFIG`, `NEXT_ADMIN`, and `PAYER` to public account IDs. Set `AMM` to the deployed AMM **program header account**. For an offline example with synthetic IDs, use a temporary empty wallet directory for this command. A configured wallet checks that it holds the requested signer’s key even during preview. Use its own accounts when you want to resolve wallet names. [CLI reference][cli-doc] · [Wallet name resolution][wallet-names]
+
+```bash
+spel generate-idl programs/amm/core --message Message --state AmmState --events event > /tmp/amm-idl.json
+
+LEE_WALLET_HOME_DIR="$(mktemp -d)" spel --idl /tmp/amm-idl.json --fee-payer "$PAYER" send \
+  --root "$ADMIN@$AMM" --actor "$CONFIG@$AMM" \
+  --no-auto-actors --signer "$ADMIN" --dry-run=json -- \
+  update-config --config "$CONFIG" --new-authority "$NEXT_ADMIN"
+```
+
+Look at three fields in the JSON. `message.tag` is 1. The message takes 65 bytes. The tag precedes the two 32-byte account IDs in field order. The `actors` list contains the administrator and config under AMM. For distinct accounts, only the administrator’s row shows `authorizes: true`. `--no-auto-actors` keeps the new administrator out of the list. LEZ has no message to deliver to that account during the update. The preview reads no on-chain state and submits nothing. [Planner and encoding][send-plan] · [Preview fields][preview-json]
+
+To inspect public state on a configured network, run `spel --idl /tmp/amm-idl.json --program "$AMM" inspect "$CONFIG"`. This reads the config account’s AMM state slot. A real send requires the current administrator’s key and a funded fee payer. The administrator’s AMM actor checks authorization and forwards the request. The config actor checks the sender against its stored administrator before changing the address. The wallet submits one transaction. LEZ delivers the child messages. [Account inspection][cli-doc] · [AMM admin handlers][admin-handler]
+
+## Proposed SPEL annotations
+
+Keep the plain Rust message enum as the source of tags and field order. Today's IDL generator can read it without SPEL annotations. The following **proposed** host tooling adds information the type alone cannot supply. It does not exist in the pinned CLI. A program author can supply the same information in a companion `.actor.json` file when the Rust types belong to another crate. [IDL generation][idl-gen] · [Native AMM guest][native-guest]
+
+This excerpt uses two real variants from the checked Token alternative. Keep each variant in its original position in the complete enum. The original wire tags here are 11 and 12. [PR #15 message definitions][checked-message-variants]
+
+```rust
+#[derive(BorshSerialize, BorshDeserialize, SpelInterface)]
+pub enum Message {
+    // Earlier variants omitted.
+    #[spel(entry = "actor", reply = "lee_core::program::StateReply")]
+    ReadState,
+
+    #[spel(entry = "root", recipe = "amm.checked_removal")]
+    #[spel(role(name = "lp_source",
+                argument = "request.user_holding_lp",
+                deployment = "token"))]
+    RemoveLiquidityChecked { request: Box<CheckedRemoval> },
+    // Later variants omitted.
+}
+```
+
+An AMM can also define what bytes it accepts inside a Token callback. In PR #13 the AMM owns the layout of `SwapDeposit`. Token carries those bytes in its `data` field. The proposed marker would let a client encode the payload independently. [Callback payload][callback-codec] · [Token request builder][callback-builder]
+
+```rust
+#[derive(BorshSerialize, BorshDeserialize, SpelInterface)]
+#[spel(payload)]
+pub struct SwapDeposit {
+    pub user_output_holding: AccountId,
+    pub min_amount_out: u128,
+    pub deadline: u64,
+}
+```
+
+| Proposed spelling | Where to use it | What the host tool would do |
+| --- | --- | --- |
+| `#[derive(SpelInterface)]` | Enum or struct with interface hints | Register the `spel` attributes. Export planning metadata alongside IDL v2. Leave Borsh encoding and guest dispatch to the program. |
+| `entry = "root"` or `"actor"` | Message variant | Offer a root-capable message to a wallet. For an actor-only message, require a calling actor in the example or builder. A root-capable message may also accept actor callers if the guest permits them. |
+| `reply = "…"` | Variant with a typed reply | Select a decoder. The receiving guest must still check the sender and phase before accepting the bytes. |
+| `recipe = "…"` | Variant with state-dependent participants | Select a versioned resolver from the application’s approved deployment profile. Report each actor, the source of its address, and unresolved inputs. |
+| `role(name = …, argument = …, deployment = …)` | Repeatable on a variant | Bind one nested account field to one deployment. For example, `lp_source` becomes a Token actor even though AMM receives the root. |
+| `#[spel(payload)]` | Type embedded in another program’s message | Export its standalone encoding. Here the AMM payload takes 56 bytes. Token encodes the outer tag and its other fields. |
+
+Both authoring forms should produce the same interface file. Check the IDL fingerprint, resolve each field path and reply type, and reject conflicting definitions. If a recipe names a deployment, check it against the program configuration for this pool. An unresolved required role must stop strict preparation. The annotations grant no authority and add no bytes to an existing message.
+
+### Which old annotations can a developer remove?
+
+| Earlier instruction-based SPEL | What to use with rc3 actors | Where the rule now lives |
+| --- | --- | --- |
+| `#[lez_program]` and function-level `#[instruction]` | One guest entry point and a Borsh message enum | The actual AMM guest calls `lee_core::actor_entrypoint!(raw amm_program::handle_message)`. The handler selects the action for the incoming message or reply. |
+| `#[account(signer)]` on a function parameter | Specify intended signers in the wallet. Check receiver authorization or the expected sender in the guest as the operation requires. | A wallet signature can authorize several declared actors of one account. A reply from a known actor alone gives no authority to spend. |
+| `#[account(init)]`, `#[account(mut)]`, `#[account(owner = …)]` | Read the receiver’s prior state, check the allowed transition, and return a replacement state. Bind dependencies to the expected deployment. | The actor controls one state slot. Preserve initialization and ownership rules in guest code. Ask another actor to change its own slot. |
+| `#[account(pda = …)]` | Derive the program address with the same seed recipe on the host and in the guest. | The host can list the address. A synchronous message from the controlling program carries the applicable PDA seed grant. |
+| `#[account_type]` and `generate_idl!` | Select the state type with `--state`. Point `spel generate-idl` at the core crate. | Use the IDL to decode stored bytes. Select an events module with `--events` when the program supplies one. |
+
+Keep the existing Borsh definitions. The generator already handles ordinary fields, message tags, and the current event convention. The old framework generated some executable checks. During migration, locate each check in the new handler and test its failure path. [Legacy macros][legacy-macros] · [Legacy state annotation][legacy-state] · [Framework retirement][retired-macros] · [Actor IDL conventions][actor-idl-doc]
+
+## Follow a checked removal from the wallet to the actors
+
+A user wants to burn 10,000 LP shares and receive two assets. In the PR #15 fixture, 1,000,000 A and 2,000,000 B back 1,414,213 shares. The quoted outputs are 7,071 A and 14,142 B after rounding down. The request also carries expected Token balances. The user donates 500 A from their A holding to vault A. This changes both quoted balances. Token refuses the stale vault condition first. The old request fails even though a new quote gives the **same payouts**. The wallet should show which condition changed before asking the user to approve again. [Checked request and quote][checked-types] · [Donation, rejection, and successful retry][checked-removal-test]
+
+| Participant | How the proposed recipe finds it | Reason |
+| --- | --- | --- |
+| Pool and config under AMM | Use the explicit root `pool@amm` and read `config_id` from the pool’s state | The pool coordinates the removal. The config supplies the Token and oracle deployments. |
+| Two vaults and LP definition under Token | Pool fields `vault_a_id`, `vault_b_id`, and `liquidity_pool_id`. Bind each to `config.token_program_id` | The vaults pay the two assets. The definition owns the share supply. The AMM supplies its vault grants when required. |
+| User’s LP holding and two receiving holdings under Token | Read `request.user_holding_lp`, `request.user_holding_a`, and `request.user_holding_b` | The LP holding authorizes the burn. The two receiving holdings receive credits. Listing either recipient grants no spend authority. |
+| Oracle used in the historical fork fixture | Pair the pool account with the configured recording oracle | The fork checks the final price update and can exercise rollback if the oracle refuses it. |
+| Oracle used in the rc3-aligned AMM | Derive the current-tick account from the pool using the AMM deployment. Pair it with the configured TWAP program. Include the clock actor for the price update. | The real oracle obtains time from the clock. Routes that manage a time window can also require observation or price accounts. Use the recipe for the deployed application. |
+| Fee payer | Explicit wallet selection or the wallet’s eligible funded signer | The payer co-signs. It can be outside the application's actor list. |
+
+The oracle rows describe two different deployments. Select the row that matches yours. The fork’s checked-removal route is a prototype. The rc3-aligned AMM tests exercise the ordinary route with the real oracle. [Pool and config fields][checked-state] · [Fork participants][checked-removal-test] · [TWAP address and grant][rc3-oracle-call] · [rc3 guest fixtures][rc3-amm-tests] · [Wallet fees][cli-doc]
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant S as SPEL client
+    participant W as Wallet
+    participant L as LEZ executor
+    participant A as Pool at AMM
+    participant C as Config at AMM
+    participant T as Token actors
+    participant O as Oracle
+    U->>S: Request a removal of 10000 shares
+    S->>S: Encode quote and resolve actor pairs
+    S-->>U: Show payouts, conditions, signers and fee payer
+    U->>W: Approve the prepared transaction
+    W->>L: Submit signed public transaction
+    L->>A: Deliver checked removal
+    A->>A: Save Pending and expected config actor
+    A->>C: ReadState
+    C-->>A: StateReply
+    A->>A: Check sender, phase, reserves and quote
+    alt Required calls succeed
+        A->>A: Stage Settling and queue effects
+        A->>T: BurnChecked and checked transfers, then verify each output
+        Note over T: Each required credit acknowledges its source within Token
+        A->>O: Update price
+        A->>A: Accept self-sent Complete
+        L->>L: Commit application changes
+    else A required check or effect fails
+        L->>L: Discard application changes and apply fee rules
+    end
+```
+
+The diagram groups repeated deliveries. Each arrow between actors is a message that LEZ dispatches. The wallet submits once. The quote removes several Token reads. The pool still needs `Pending` for the config reply. Token completes each credit acknowledgment within its own subtree. The final `Complete` comes from the pool itself. [AMM reply checks][checked-read-code] · [Checked settlement][checked-settlement] · [Completion and oracle call][checked-finish] · [rc3 executor][lez-execution]
+
+### What the current CLI actually produced
+
+These offline previews used SPEL `c90ca0bc`, the checked AMM IDL from PR #15, and distinct synthetic public IDs. Each complete preview specified a separate fee payer. The checked-removal IDL generated from the PR matched its committed 32,906-byte file byte for byte. [PR #15 IDL][checked-idl] · [JSON preview implementation][preview-json]
+
+| Public message | Tag | Message bytes | Declared actors | Application signers |
+| --- | ---: | ---: | ---: | --- |
+| `UpdateConfig` | 1 | 65 | 2 | Current administrator |
+| `SyncReserves` with the fork oracle | 7 | 1 | 5 | None |
+| `RemoveLiquidityChecked` with the fork oracle | 12 | 313 | 9 | User’s LP holding |
+
+For a checked removal, pass the nested object as one argument, `--request "$(cat remove.json)"`. Include all eight additional actor pairs from the table above with repeated `--actor` flags. Use `--signer "$USER_LP"`. The preview’s hex matched an independent Borsh encoding.
+
+A second `SyncReserves` preview declared only the root and omitted the payer. SPEL returned success, encoded the same byte `07`, and listed one actor. This is the specific gap the proposed recipe would close. A wallet can construct the right bytes while leaving out actors the guest needs at execution. [Current actor planner][send-plan] · [Required clock omission test on the rc3 AMM][clock-rollback]
+
+### Proposed developer workflow
+
+1. Generate the ordinary IDL. Add planning hints for the operations that need them. Keep the legacy client fixture as a wire-compatibility test.
+2. Register deployment header addresses and a trusted recipe for the target network. Supply a checked-removal request and the pool/config snapshots the recipe needs. A snapshot used for planning can become stale.
+3. Prepare a plan. Show the exact message bytes, distinct actor pairs, required signers, fee payer, and unresolved roles. The wallet holds the keys. A saved plan needs public data only for this public operation.
+4. Simulate the prepared request. Show which condition refused it if available. After approval, have the wallet bind and sign the reviewed message, actors and fee settings. A changed quote or participant list needs a new review.
+
+The following commands illustrate a **proposed CLI**. `amm.actor.json` describes roles. `network.json` binds deployments and resolvers. `remove.json` supplies the typed request, including limits and expected balances. `state.json` contains the public snapshots used to plan it. Supply raw IDs in the shell variables.
+
+```bash
+spel interface build --idl amm-idl.json --crate programs/amm/core --out amm.actor.json
+spel plan --interface amm.actor.json --profile network.json --snapshot state.json \
+  --root "$POOL@$AMM" --signer "$USER_LP" --fee-payer "$PAYER" \
+  --message RemoveLiquidityChecked --request remove.json --out removal.plan.json
+spel simulate --plan removal.plan.json
+spel submit --plan removal.plan.json
+```
+
+The current CLI provides the IDL generator and manual preview above. The proposed commands would share one codec and planner with generated clients. Simulation uses the named deployment and can check the state at simulation time. At submission the guest checks the live conditions again. [Current command list][cli-doc] · [Wallet measurement][wallet-measure] · [Token condition checks][checked-guard]
 
 ## 1. Encode messages and check compatibility
 
@@ -76,7 +237,7 @@ A liquidity provider (LP) burns half the outstanding LP tokens through Token. Th
 
 ### Example interface for a checked removal
 
-A removal uses the pool and config under AMM. Under Token it uses two vaults, three user holdings, and the LP definition. It also uses the oracle actor under the configured oracle deployment. The application recipe derives the vaults. It identifies two output holdings and the source that authorizes the LP burn. A checked removal also specifies expected balances and output amounts. At execution, AMM and Token each enforce the conditions they own. [AMM reads][amm-reads] · [Checked removal fields][checked-types]
+The fork removal uses the pool and config under AMM. Under Token it uses two vaults, three user holdings, and the LP definition. It also uses the pool account under the recording oracle. The recipe reads the vault addresses from pool state. It identifies two output holdings and the source that authorizes the LP burn. A checked removal also specifies expected balances and output amounts. At execution, AMM and Token each enforce the conditions they own. [AMM reads][amm-reads] · [Checked removal fields][checked-types]
 
 The proposed JSON fragment describes one role. The full recipe must supply the other roles. The caller supplies the signer list separately.
 
@@ -87,6 +248,7 @@ The proposed JSON fragment describes one role. The full recipe must supply the o
   "messages": {
     "RemoveLiquidityChecked": {
       "entry": "root",
+      "recipe": "amm.checked_removal",
       "roles": [
         {
           "name": "lp_source",
@@ -215,7 +377,7 @@ For local integration tests, record the observed delivery tree. Include the send
 
 LEZ design work is necessary if an application needs any of the following guarantees directly.
 
-- Spend authority limited to one call.
+- An application-defined limit on spend authority for a single call. rc3 already scopes the private payer’s `FeeOnly` witness to the fee entry. [Executor fee test][rc3-fee]
 - Guaranteed immediate delivery without inherited grants.
 - Continuation storage that exists only for the current transaction.
 - Proof-backed reads of staged public state.
@@ -246,8 +408,8 @@ Public planning and simulation can ship independently. Private or hybrid executi
 [actor-identity]: https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lee/state_machine/core/src/account.rs#L188-L211
 [lez-handler]: https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lee/state_machine/core/src/program/mod.rs#L371-L469
 [lez-execution]: https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lee/state_machine/core/src/execution_state.rs#L1305-L1403
-[lez-tx]: https://github.com/logos-blockchain/logos-execution-zone/blob/616256b9c9efd2c28d4f7683b7b5d2348df7314e/docs/lez-guide/src/build/transactions.md
-[lez-messages]: https://github.com/logos-blockchain/logos-execution-zone/blob/616256b9c9efd2c28d4f7683b7b5d2348df7314e/docs/lez-guide/src/build/messages.md
+[lez-tx]: https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lee/state_machine/core/src/execution_state.rs#L1165-L1216
+[lez-messages]: https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lee/state_machine/core/src/program/mod.rs#L269-L370
 [wallet-mode]: https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lez/wallet/src/lib.rs#L677-L681
 [wallet-measure]: https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lez/wallet/src/lib.rs#L2186-L2207
 [wallet-report]: https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lez/wallet/src/lib.rs#L2269-L2318
@@ -286,3 +448,22 @@ Public planning and simulation can ship independently. Private or hybrid executi
 [coordinator-sync]: https://github.com/3esmit/lez-programs/blob/444d5788ca0f2b33bd9d5d74e9c0da8d17db5744/programs/integration_tests/tests/amm.rs#L647-L669
 [runtime-proposals]: https://github.com/3esmit/lez-programs/wiki/Token-Composition-Runtime-Proposals
 [receipt-checks]: https://github.com/3esmit/lez-programs/blob/ad002a9678d721c3656a7b4ad52b12c180a5d70c/programs/amm/src/deposit.rs#L29-L62
+[rc3-release]: https://github.com/logos-blockchain/logos-execution-zone/releases/tag/v0.4.0-rc3
+[rc3-fee]: https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lee/state_machine/core/src/execution_state/tests.rs#L1653-L1742
+[preview-json]: https://github.com/logos-co/spel/blob/c90ca0bc16c07c89d16425dd28a5f6a2d8428801/spel-cli/src/send.rs#L440-L452
+[admin-handler]: https://github.com/3esmit/lez-programs/blob/3e93f62520f9cc606ed67b82b38b87519e3bd30c/programs/amm/src/config.rs#L10-L100
+[native-guest]: https://github.com/3esmit/lez-programs/blob/3e93f62520f9cc606ed67b82b38b87519e3bd30c/programs/amm/methods/guest/src/bin/amm.rs
+[checked-message-variants]: https://github.com/3esmit/lez-programs/blob/c5f32b449e311c252fed361c0424f837d24afe5b/programs/amm/core/src/message.rs#L88-L112
+[checked-idl]: https://github.com/3esmit/lez-programs/blob/c5f32b449e311c252fed361c0424f837d24afe5b/artifacts/amm-idl.json
+[legacy-macros]: https://github.com/logos-co/spel/blob/c6f73ce21e4805f8430f03afdbdedf0b7e479a5e/docs/reference/macros.md
+[legacy-state]: https://github.com/logos-co/spel/blob/c6f73ce21e4805f8430f03afdbdedf0b7e479a5e/docs/reference/extensions.md#L196-L216
+[retired-macros]: https://github.com/logos-co/spel/commit/a9c699fc636eedccd875013bbf17b71bd61e6fb0
+[actor-idl-doc]: https://github.com/logos-co/spel/blob/c90ca0bc16c07c89d16425dd28a5f6a2d8428801/docs/reference/idl.md#L109-L130
+[checked-removal-test]: https://github.com/3esmit/lez-programs/blob/c5f32b449e311c252fed361c0424f837d24afe5b/programs/integration_tests/tests/amm.rs#L983-L1030
+[checked-state]: https://github.com/3esmit/lez-programs/blob/c5f32b449e311c252fed361c0424f837d24afe5b/programs/amm/core/src/state.rs#L36-L64
+[rc3-oracle-call]: https://github.com/logos-blockchain/lez-programs/blob/c8c7b34b4cf9a711bbdad71481dee7be774ada1b/programs/amm/src/settlement.rs#L17-L29
+[rc3-amm-tests]: https://github.com/logos-blockchain/lez-programs/blob/c8c7b34b4cf9a711bbdad71481dee7be774ada1b/programs/integration_tests/tests/amm.rs
+[clock-rollback]: https://github.com/logos-blockchain/lez-programs/blob/c8c7b34b4cf9a711bbdad71481dee7be774ada1b/programs/integration_tests/tests/amm.rs#L840-L860
+[checked-read-code]: https://github.com/3esmit/lez-programs/blob/c5f32b449e311c252fed361c0424f837d24afe5b/programs/amm/src/reads.rs#L43-L115
+[checked-settlement]: https://github.com/3esmit/lez-programs/blob/c5f32b449e311c252fed361c0424f837d24afe5b/programs/amm/src/remove.rs#L73-L165
+[checked-finish]: https://github.com/3esmit/lez-programs/blob/c5f32b449e311c252fed361c0424f837d24afe5b/programs/amm/src/settlement.rs#L16-L52
