@@ -30,4 +30,4 @@ The original branches remain available at their validated commits.
 | [feat/token-internal-ledger](https://github.com/3esmit/lez-programs/tree/feat/token-internal-ledger) | [`43232efe`](https://github.com/3esmit/lez-programs/commit/43232efebb8c9620744046b265ccbebd74a33d00) | 207 |
 | [feat/token-operation-receipts](https://github.com/3esmit/lez-programs/tree/feat/token-operation-receipts) | [`90dadef2`](https://github.com/3esmit/lez-programs/commit/90dadef2790a9f800814adac443c7197cba4dcfd) | 204 |
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

@@ -326,4 +326,4 @@ New Token status messages or variants require updating guest, types, IDL, and af
 
 Native resources, post-conditions and recoverable failure require additional ABI contracts, authority, metering and private proof. A prototype can start before closing all these details; claiming protocol support or secure integration depends on solving these issues and validating both execution paths.
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

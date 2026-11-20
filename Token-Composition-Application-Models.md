@@ -132,4 +132,4 @@ External data continues to require authentication. Running within Token does not
 
 First try  candidate plans with validation and local predicates in Token: maintain custody and reveal which reads can be avoided. For the requested addon, evaluate a pure small interpreter before creating arbitrary execution of modules in runtime. Consider ledger internal only if the team accepts the change of custody and state. Receipts and actors per operation help durable flows; they are not substitutes for the atomicity of a transaction.
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

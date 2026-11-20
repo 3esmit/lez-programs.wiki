@@ -51,4 +51,4 @@ The ten `feat/token-*` snapshots continue to be published without changes. Use t
 | [feat/token-conditional-commands](https://github.com/3esmit/lez-programs/tree/feat/token-conditional-commands) | [examples/token-conditional-commands](https://github.com/3esmit/lez-programs/tree/examples/token-conditional-commands) | [conditional_commands](https://github.com/3esmit/lez-programs/tree/examples/token-conditional-commands/programs/token/examples/conditional_commands) |
 | [feat/token-batch-permissions](https://github.com/3esmit/lez-programs/tree/feat/token-batch-permissions) | [examples/token-batch-permissions](https://github.com/3esmit/lez-programs/tree/examples/token-batch-permissions) | [permissions](https://github.com/3esmit/lez-programs/tree/examples/token-batch-permissions/programs/token/examples/permissions) |
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

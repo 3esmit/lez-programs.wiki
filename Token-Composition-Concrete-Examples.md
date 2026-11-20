@@ -355,4 +355,4 @@ RISC0_DEV_MODE=1 cargo test -p integration_tests --test token_redemption
 | 12 | `examples/token-atomic-callback` | [token_callback](https://github.com/3esmit/lez-programs/blob/71357ea38b0e43298496c96a3a2ad2f0bac1c02a/programs/integration_tests/tests/token_callback.rs) |
 | 13–14 | `examples/token-batch-permissions` | [token_permissions](https://github.com/3esmit/lez-programs/blob/37b0626bbf2c60763887617bb17e73118912f4ed/programs/integration_tests/tests/token_permissions.rs) |
 
-[Branch map](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches) · [Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[Branch map](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches) · [LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

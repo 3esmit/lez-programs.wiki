@@ -132,4 +132,4 @@ For LEZ, this favors results linked to the stage/call, to the full actor, to the
 
 Test double-claim, wrong reserve, overwritten result, delayed credit, final failure and misuse of origin credentials. Measuring invocations, state/context bytes and proof cost. External analyses do not demonstrate performance in LEZ. Routes and claims at the level of application allow you to evaluate utility before making guarantees part of the protocol.
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

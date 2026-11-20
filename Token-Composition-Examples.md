@@ -77,4 +77,4 @@ Both original snapshots passed in Clippy of the workspace and the guests involve
 
 Reorganized branches passed again in all these checks: 325 tests on the shared base and 339 on the batch/permission extension. See [current commits, counts and evidence](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches#validation-and-published-links).
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

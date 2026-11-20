@@ -170,4 +170,4 @@ Application rollback does not promise rollback of fees or nonces. Current settle
 
 Open decisions: ABI and versioned format; reentrancy and completion of frames; verifiable measurement of private policy; initial private reading support with consumables. Immediate delivery with attenuation is the most delimited initial proposal. None is required to execute current local examples.
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

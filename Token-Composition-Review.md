@@ -43,4 +43,4 @@ Read-only source and test review; no test execution performed by this reviewer.
 
 Standards: 0 findings, no outstanding actionable issue. Spec: 0 findings, no outstanding actionable issue.
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

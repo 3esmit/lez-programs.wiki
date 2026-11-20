@@ -6,7 +6,7 @@ The original base remains `4c0b8c7dbe7a3b4ad2e33ab08f16299ed0e0fe01`, from `refa
 
 Status:Reorganized branches validated and published on 16/11/2026. See [current branches, folders, commits and totals](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches). The six `feat/token-*` snapshots, validated on 14/11/2026, are also published without changes; their original evidence is in [original record](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Validation#original-prototypes).
 
-The [General index](https://github.com/3esmit/lez-programs/wiki/Token-Composition) also includes callback, original continuations, composition, redemption, and batch/permissions.
+The [Token example catalog](https://github.com/3esmit/lez-programs/wiki/Token-Composition) also includes callback, original continuations, composition, redemption, and batch/permissions.
 
 See the [concrete examples and code](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Concrete-Examples) for diagrams with test amounts and failure cases.
 
@@ -182,4 +182,4 @@ The tests mount transactions with the Borsh structures of the example itself; th
 
 Sources: [research that led to the alternatives](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Research) and the linked source files in the comparison table. Proposals that require native runtime changes remain in [runtime-proposals.md](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Runtime-Proposals) and in the research; they have not been implemented in these branches.
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

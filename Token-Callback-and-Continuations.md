@@ -2,7 +2,7 @@
 
 The two original snapshots branch directly from `upstream/refactor/lez-v0.4.x`, at commit `4c0b8c7dbe7a3b4ad2e33ab08f16299ed0e0fe01`. The snapshots were published without changes in the fork `3esmit/lez-programs`. Callback is now also in [examples/token-atomic-callback](https://github.com/3esmit/lez-programs/tree/examples/token-atomic-callback/programs/token/examples/atomic_callback), and the continuations in [examples/token-composition](https://github.com/3esmit/lez-programs/tree/examples/token-composition/programs/token/examples/actor_workflow). Callback branch inherits all examples of the shared base. See the [current organisation and its validation totals](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches).
 
-The additional examples and the more complex proportional redemption are in the [index of new examples](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Examples). The proposals requiring change in LEZ are in [runtime-proposals.md](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Runtime-Proposals), and the survey of alternatives is in [alternatives.md](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Alternatives). The [General index](https://github.com/3esmit/lez-programs/wiki/Token-Composition) brings together the four reorganized branches, the original ten snapshots and the in-depth research. The table below records the two initial snapshots; their totals do not include the consolidated examples afterwards.
+The additional examples and the more complex proportional redemption are in the [index of new examples](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Examples). The proposals requiring change in LEZ are in [runtime-proposals.md](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Runtime-Proposals), and the survey of alternatives is in [alternatives.md](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Alternatives). The [Token example catalog](https://github.com/3esmit/lez-programs/wiki/Token-Composition) brings together the four reorganized branches, the original ten snapshots and the in-depth research. The table below records the two initial snapshots; their totals do not include the consolidated examples afterwards.
 
 | Branch | Commit | Tests passed |
 | --- | --- | --- |
@@ -73,4 +73,4 @@ To compare only the code of the two receivers:
 git diff examples/token-atomic-callback:programs/token/examples/atomic_callback/src/receiver.rs examples/token-composition:programs/token/examples/actor_workflow/src/receiver.rs
 ```
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)

@@ -1,6 +1,6 @@
 # Token composition alternatives in LEZ 0.4
 
-The in-depth research is in [deeper-alternatives.md](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Research), with additional proposals, primary sources and pseudocode. [General index](https://github.com/3esmit/lez-programs/wiki/Token-Composition) separates implemented code from research. [map of published branches](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches) brings together the examples with unchanged Token and identifies independent callback extensions, conditional commands and batch/permissions.
+The in-depth research is in [deeper-alternatives.md](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Research), with additional proposals, primary sources and pseudocode. [Token example catalog](https://github.com/3esmit/lez-programs/wiki/Token-Composition) separates implemented code from research. [map of published branches](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches) brings together the examples with unchanged Token and identifies independent callback extensions, conditional commands and batch/permissions.
 
 The choice depends on what facts the protocol needs to obtain before deciding and what authority may be available during each call. `Pending` and `Settling` are application patterns. `staged` describes provisional effects on runtime; a `Pending` state may be staged in the same transaction.
 
@@ -66,4 +66,4 @@ Compare available authorization, read or disclosed data, atomicity border, delay
 
 No benchmark has been performed. Less phases or lines show no lower cost of proof or higher performance. Tests in development mode exercise guests, but do not validate the security of actual proofs. Application rollback can preserve fees and nonce. Public support does not imply private support or aliases.
 
-[Token composition index](https://github.com/3esmit/lez-programs/wiki/Token-Composition)
+[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
