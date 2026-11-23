@@ -1,5 +1,7 @@
 # Final review — 2026-11-14
 
+> **Version scope.** This review covers the original program revisions on LEZ `616256b9`. For later rc3 checks, use the evidence table. [Evidence by revision](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence)
+
 Six independent worktrees were reviewed against the common baseline
 `4c0b8c7dbe7a3b4ad2e33ab08f16299ed0e0fe01`. Both reviewers inspected tracked
 changes and scoped untracked files. Final source deltas were reviewed again
@@ -43,4 +45,4 @@ Read-only source and test review; no test execution performed by this reviewer.
 
 Standards: 0 findings, no outstanding actionable issue. Spec: 0 findings, no outstanding actionable issue.
 
-[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
+[LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)

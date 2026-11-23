@@ -1,5 +1,7 @@
 # Token composition in numbers
 
+> **Version scope.** The worked amounts come from Token and AMM fixtures on LEZ `616256b9`. For the `v0.4.0-rc3` program runs, see the case studies. [Token experiments on rc3](https://github.com/3esmit/lez-programs/wiki/LEZ-Token-Experiments) · [AMM case study on rc3](https://github.com/3esmit/lez-programs/wiki/LEZ-AMM-Case-Study)
+
 Follow the same payment and redemption through the implemented prototypes. Each diagram shows who acts, what changes, and where the transaction ends. Names such as **Payer** and **Processor** stand for the test actors.
 
 - **Payment.** The payer starts with 1,000 tokens. The operation uses a budget of 100. It pays 60, burns 10, and leaves or returns 30 to the payer. After settlement, the payer holds 930, the beneficiary holds 60, and the total supply is 990.
@@ -452,4 +454,4 @@ RISC0_DEV_MODE=1 cargo test -p integration_tests --test token_redemption
 | 12 | `examples/token-atomic-callback` | [token_callback](https://github.com/3esmit/lez-programs/blob/71357ea38b0e43298496c96a3a2ad2f0bac1c02a/programs/integration_tests/tests/token_callback.rs) |
 | 13–14 | `examples/token-batch-permissions` | [token_permissions](https://github.com/3esmit/lez-programs/blob/37b0626bbf2c60763887617bb17e73118912f4ed/programs/integration_tests/tests/token_permissions.rs) |
 
-[Branch map](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches) · [LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
+[Branch map](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches) · [LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)

@@ -1,5 +1,7 @@
 # AMM alternatives comparison
 
+> **Version scope.** All six fork PRs pin LEZ `616256b9`. The message coverage and delivery counts below refer to those revisions. The rc3 study also tests the fork handlers with a native executor. It documents the different oracle used by the rc3-aligned AMM. [AMM case study on rc3](https://github.com/3esmit/lez-programs/wiki/LEZ-AMM-Case-Study) · [Evidence by revision](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence)
+
 This comparison covers the five alternatives to the PR #488 baseline in `3esmit/lez-programs`. It assumes public pools and public holdings. Portability means adoption in the current LEZ environment. The findings refer to the commits listed below, checked on 2026-11-20.
 
 The shared coordinator is the recommended default for this AMM. It shares reply checks and settlement across nine messages and retains the existing client requests. The AMM calculates from live state within the user's limits. [Coordinator PR #16](https://github.com/3esmit/lez-programs/pull/16)

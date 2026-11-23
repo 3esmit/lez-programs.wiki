@@ -1,6 +1,8 @@
 # Token Composition: Code and Research
 
-Part of [LEZ Actor Composition](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition#token-composition). This catalog contains the original Token examples, branches, and validation results.
+> **Version scope.** The comparison branches use LEZ `616256b9`. The actor model research uses `v0.4.0-rc3` at `bafd07be` for runtime behavior. [Token experiments on rc3](https://github.com/3esmit/lez-programs/wiki/LEZ-Token-Experiments) · [Evidence by revision](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence)
+
+Part of [LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research). This catalog contains the original Token examples, branches, and validation results.
 
 The examples are published in the fork `3esmit/lez-programs`: four branches organized by Token capability and ten original preserved snapshots. The base remains `refactor/lez-v0.4.x`, commit `4c0b8c7dbe7a3b4ad2e33ab08f16299ed0e0fe01`. None changes the LEZ runtime.
 
@@ -79,4 +81,4 @@ Among these six snapshots, only `feat/token-conditional-commands` changes Token.
 - [Four initial proposals for runtime](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Runtime-Proposals): authority restricted, temporary continuations, isolated policy and authenticated read sets.
 - [Initial survey of alternatives](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Alternatives).
 
-Conditional plans and limited interpreter now have prototypes in the above comparison.Native resources, mandatory post-conditions, proof composition and recoverable failures remain proposed.The recommendation follows comparing conditional planes with reading and recalculation; there is no performance measurement yet.
+The comparison includes prototypes for conditional plans and a bounded interpreter. Native resources, mandatory postconditions, proof composition, and recoverable failures remain proposals. The study compares conditional plans with reading live state and recalculating. It does not establish a performance ranking.

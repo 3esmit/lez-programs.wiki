@@ -1,5 +1,7 @@
 # Organisation of examples by Token capability
 
+> **Version scope.** The branch layout and guest test counts below describe the published prototypes on LEZ `616256b9`. Use the listed commits to reproduce those results. [Evidence by revision](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence) · [Token experiments on rc3](https://github.com/3esmit/lez-programs/wiki/LEZ-Token-Experiments)
+
 The ten original prototypes were published, without changes, in the fork `3esmit/lez-programs`. The reorganization creates a shared base and three independent extensions. The four new sets were validated and published in the same fork.
 
 ```text
@@ -51,4 +53,4 @@ The ten `feat/token-*` snapshots continue to be published without changes. Use t
 | [feat/token-conditional-commands](https://github.com/3esmit/lez-programs/tree/feat/token-conditional-commands) | [examples/token-conditional-commands](https://github.com/3esmit/lez-programs/tree/examples/token-conditional-commands) | [conditional_commands](https://github.com/3esmit/lez-programs/tree/examples/token-conditional-commands/programs/token/examples/conditional_commands) |
 | [feat/token-batch-permissions](https://github.com/3esmit/lez-programs/tree/feat/token-batch-permissions) | [examples/token-batch-permissions](https://github.com/3esmit/lez-programs/tree/examples/token-batch-permissions) | [permissions](https://github.com/3esmit/lez-programs/tree/examples/token-batch-permissions/programs/token/examples/permissions) |
 
-[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
+[LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)

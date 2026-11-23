@@ -1,5 +1,7 @@
 # External models of composition and possible adaptations to LEZ
 
+> **Version scope.** This survey compares other systems with LEZ `616256b9`. Use `v0.4.0-rc3` to assess current execution and authority guarantees. [rc3 runtime baseline](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3) · [LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)
+
 Date:2026-11-13. Base:LEZ `616256b9c9efd2c28d4f7683b7b5d2348df7314e`; Token `4c0b8c7dbe7a3b4ad2e33ab08f16299ed0e0fe01`.
 
 Architectural research based on primary sources. The proposals of this report have not been implemented or measures. All code blocks are pseudocode. The adaptations to LEZ are inferences, different from the guarantees of the systems cited. See the [summary and recommendations](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Research).
@@ -132,4 +134,4 @@ For LEZ, this favors results linked to the stage/call, to the full actor, to the
 
 Test double-claim, wrong reserve, overwritten result, delayed credit, final failure and misuse of origin credentials. Measuring invocations, state/context bytes and proof cost. External analyses do not demonstrate performance in LEZ. Routes and claims at the level of application allow you to evaluate utility before making guarantees part of the protocol.
 
-[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
+[LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)

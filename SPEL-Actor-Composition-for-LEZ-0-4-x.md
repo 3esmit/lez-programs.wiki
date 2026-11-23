@@ -1,5 +1,7 @@
 # SPEL actor composition for LEZ v0.4.0-rc3
 
+Part of [LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research). See the [rc3 baseline](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3) for the execution and wallet rules behind these examples.
+
 **Developer guide and design proposal · 20 November 2026**
 
 To prepare an AMM request, SPEL must identify the exact message bytes and every actor the operation needs. A valid message can still reach the wrong program or carry an expired quote.

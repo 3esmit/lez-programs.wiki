@@ -1,5 +1,7 @@
 # Token composition validation
 
+> **Version scope.** The four branch totals and ten snapshot totals below come from LEZ `616256b9`. The rc3 runs use different sources and test suites. [Evidence by revision](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence) · [Token experiments on rc3](https://github.com/3esmit/lez-programs/wiki/LEZ-Token-Experiments)
+
 The prototypes were validated with real zkVM guests in development mode. These runs did not generate production proofs or establish performance improvements. The totals include shared tests repeated across branches.
 
 ## Reorganized branches
@@ -30,4 +32,4 @@ The original branches remain available at their validated commits.
 | [feat/token-internal-ledger](https://github.com/3esmit/lez-programs/tree/feat/token-internal-ledger) | [`43232efe`](https://github.com/3esmit/lez-programs/commit/43232efebb8c9620744046b265ccbebd74a33d00) | 207 |
 | [feat/token-operation-receipts](https://github.com/3esmit/lez-programs/tree/feat/token-operation-receipts) | [`90dadef2`](https://github.com/3esmit/lez-programs/commit/90dadef2790a9f800814adac443c7197cba4dcfd) | 204 |
 
-[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
+[LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)

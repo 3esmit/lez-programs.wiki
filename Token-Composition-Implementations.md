@@ -1,5 +1,7 @@
 # Six alternatives implemented only in the programs
 
+> **Version scope.** The six program implementations and guest test counts below use LEZ `616256b9`. The rc3 research distinguishes native executor checks from guest integration tests. [Token experiments on rc3](https://github.com/3esmit/lez-programs/wiki/LEZ-Token-Experiments) · [Evidence by revision](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence)
+
 The six alternatives were originally implemented in separate snapshots and are now available in the reorganized branches of the fork `3esmit/lez-programs`. Five use unchanged Token and share `examples/token-composition` in different folders. Conditional commands stay in `examples/token-conditional-commands`, which branches from the shared base and keeps all of its examples running.
 
 The original base remains `4c0b8c7dbe7a3b4ad2e33ab08f16299ed0e0fe01`, from `refactor/lez-v0.4.x`; LEZ remains fixed to `616256b9c9efd2c28d4f7683b7b5d2348df7314e`. No alternative modifies the LEZ repository or runtime. Among these six alternatives, only conditional commands change Token.
@@ -184,4 +186,4 @@ The tests mount transactions with the Borsh structures of the example itself; th
 
 Sources: [research that led to the alternatives](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Research) and the linked source files in the comparison table. Proposals that require native runtime changes remain in [runtime-proposals.md](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Runtime-Proposals) and in the research; they have not been implemented in these branches.
 
-[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
+[LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)

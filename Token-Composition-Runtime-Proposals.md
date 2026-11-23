@@ -1,5 +1,7 @@
 # Proposals for runtime for composition between programs
 
+> **Version scope.** The four proposals address gaps identified at LEZ `616256b9`. For `v0.4.0-rc3`, distinguish the private payer’s fee-only permission from general restrictions on application calls. [rc3 runtime baseline](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3) · [LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)
+
 This document contains the four initial proposals. [in-depth survey](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Research) adds native scripts, consumable resources, post-conditions and recoverable failure of subtrees.
 
 These proposals describe guarantees that LEZ could offer directly. They have not been implemented. All types and methods in the code blocks below are pseudocode of a proposed API, not APIs available.
@@ -170,4 +172,4 @@ Application rollback does not promise rollback of fees or nonces. Current settle
 
 Open decisions: ABI and versioned format; reentrancy and completion of frames; verifiable measurement of private policy; initial private reading support with consumables. Immediate delivery with attenuation is the most delimited initial proposal. None is required to execute current local examples.
 
-[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
+[LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)

@@ -1,5 +1,7 @@
 # In-depth research: composition alternatives in LEZ 0.4
 
+> **Version scope.** This survey records the designs available at LEZ `616256b9`. The release-specific research revisits which guarantees require changes to the executor or private proofs. [rc3 runtime baseline](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3) · [LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)
+
 Research date: November 13, 2026. Updated: 14/11/2026. Six alternatives only in the programs were implemented after the survey; see [six additional branches](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Implementations). On November 16, 2026, the examples were [reorganized and published in four branches](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches), with all ten original snapshots preserved. This document preserves the analysis and pseudocode of the design. The native proposals of runtime remain unimplemented. No alternative was measured in benchmark. The [additional-examples.md](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Examples) and the [comparison.md](https://github.com/3esmit/lez-programs/wiki/Token-Callback-and-Continuations) are separate works.
 
 ## Result and recommendation
@@ -326,4 +328,4 @@ New Token status messages or variants require updating guest, types, IDL, and af
 
 Native resources, post-conditions and recoverable failure require additional ABI contracts, authority, metering and private proof. A prototype can start before closing all these details; claiming protocol support or secure integration depends on solving these issues and validating both execution paths.
 
-[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
+[LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)

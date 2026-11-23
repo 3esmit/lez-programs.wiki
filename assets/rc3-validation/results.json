@@ -1,0 +1,16 @@
+{
+  "rust": "1.98.1",
+  "runtime_tag": "v0.4.0-rc3",
+  "runtime_commit": "bafd07be0701398f9bc435f73ab05e9a7936c301",
+  "fixture_lock_sha256": "746afe5b09b128db53110e2c0f9c8c7e9a7053c5e6e3c452543a504c22ab7a4c",
+  "upstream_lee_core_tests": 196,
+  "redemption_case_calls": [2, 2, 2, 27, 23],
+  "fork_variants": [
+    {"pr": 11, "name": "baseline", "commit": "3e93f62520f9cc606ed67b82b38b87519e3bd30c", "library": 92, "historical": 14, "redemption": 1},
+    {"pr": 12, "name": "client-quote", "commit": "4bff44d61ca7682e402e3f65a71ba6379ca5bcce", "library": 92, "historical": 20, "redemption": 1},
+    {"pr": 13, "name": "transfer-callback", "commit": "ad002a9678d721c3656a7b4ad52b12c180a5d70c", "library": 93, "historical": 21, "redemption": 1},
+    {"pr": 14, "name": "bounded-policy", "commit": "df37f279b7a506a22274a78e33832d23dfa2e14b", "library": 92, "historical": 20, "redemption": 1},
+    {"pr": 15, "name": "conditional-token", "commit": "c5f32b449e311c252fed361c0424f837d24afe5b", "library": 92, "historical": 25, "redemption": 1},
+    {"pr": 16, "name": "coordinator", "commit": "444d5788ca0f2b33bd9d5d74e9c0da8d17db5744", "library": 92, "historical": 16, "redemption": 1}
+  ]
+}

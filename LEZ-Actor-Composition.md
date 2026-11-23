@@ -1,5 +1,7 @@
 # LEZ Actor Composition
 
+This index collects the implementation studies. For the runtime model, authority rules, and rc3 test results, start with [LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research).
+
 How do programs on LEZ 0.4.x read another actor’s state, authorize a transfer, and settle several effects in one transaction? This index connects the AMM implementations, Token examples, and proposed SPEL and runtime changes.
 
 ## AMM actor flows

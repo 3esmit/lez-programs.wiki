@@ -1,5 +1,7 @@
 # Additional alternatives at application level, Token and SDK
 
+> **Version scope.** The design examples use LEZ `616256b9` and its Token interface. The research records which features were tested on `v0.4.0-rc3`. [Token experiments on rc3](https://github.com/3esmit/lez-programs/wiki/LEZ-Token-Experiments) · [Evidence by revision](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence)
+
 Search for primary sources, consulted on November 13, 2026. Compatibility base: LEZ `616256b9c9efd2c28d4f7683b7b5d2348df7314e` and Token in `4c0b8c7dbe7a3b4ad2e33ab08f16299ed0e0fe01`. The adaptations proposed below are architectural inferences, not implementations tested. Existing examples continue to be described in [additional-examples.md](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Examples).
 
 ## Result
@@ -132,4 +134,4 @@ External data continues to require authentication. Running within Token does not
 
 First try  candidate plans with validation and local predicates in Token: maintain custody and reveal which reads can be avoided. For the requested addon, evaluate a pure small interpreter before creating arbitrary execution of modules in runtime. Consider ledger internal only if the team accepts the change of custody and state. Receipts and actors per operation help durable flows; they are not substitutes for the atomicity of a transaction.
 
-[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
+[LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)

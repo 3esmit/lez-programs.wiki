@@ -1,5 +1,7 @@
 # Additional examples of composition
 
+> **Version scope.** The commands and results below apply to the prototype branches on LEZ `616256b9`. The rc3 case study compares the same payment and redemption contracts and records the separate test runs. [Token experiments on rc3](https://github.com/3esmit/lez-programs/wiki/LEZ-Token-Experiments) · [Evidence by revision](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence)
+
 The initial examples have been preserved. The two original snapshots branch from the same base `refactor/lez-v0.4.x`, commit `4c0b8c7dbe7a3b4ad2e33ab08f16299ed0e0fe01`. They do not include the subsequent migration of ATA or changes in the LEZ runtime.
 
 The current published organization brings together the unchanged examples in the Token in [examples/token-composition](https://github.com/3esmit/lez-programs/tree/examples/token-composition/programs/token/examples). The batch/permission extension is in [examples/token-batch-permissions](https://github.com/3esmit/lez-programs/tree/examples/token-batch-permissions/programs/token/examples), which inherits all the examples from the base. See [full map](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches). The commands and links below use this organization; the hashes and historical totals remain identified as original snapshots.
@@ -77,4 +79,4 @@ Both original snapshots passed in Clippy of the workspace and the guests involve
 
 Reorganized branches passed again in all these checks: 325 tests on the shared base and 339 on the batch/permission extension. See [current commits, counts and evidence](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Branches#validation-and-published-links).
 
-[LEZ Actor Composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition)
+[LEZ Actor Model Research](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Model-Research)
