@@ -11,3 +11,4 @@
 - [AMM alternatives](https://github.com/3esmit/lez-programs/wiki/LEZ-AMM-Case-Study)
 - [Evidence and reproduction](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence)
 - [Slides and speaker notes](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Presentation)
+- [LEZ 0.4.1 mixed private transactions](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Transactions)

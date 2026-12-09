@@ -12,3 +12,5 @@ How can a program use another actor’s state, act with the right authority, and
 | Check or repeat a result | [Evidence and limits](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence) · [Reproduction instructions](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Reproduction) |
 
 For a team walkthrough, use the [slides](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Presentation) and [speaker notes](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Speaker-Notes). The [actor guide](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Guide) explains individual concepts. The [composition index](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Composition) links the original branches, worked examples, and pull requests.
+
+For the LEZ 0.4.1 counter and swap walkthroughs, start with [Mixed private transactions](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Transactions).
