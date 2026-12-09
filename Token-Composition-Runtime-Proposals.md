@@ -16,6 +16,8 @@ Quantitative permissions in Token, message coordination, calculation libraries, 
 
 The executor applies the provisional state before going through the messages in depth. Synchronous messages precede the asynchronous promoted of the same response. The promotion removes inherited grants but preserves transaction credentials. Public and private paths need to agree on these rules. [Executor](https://github.com/logos-blockchain/logos-execution-zone/blob/616256b9c9efd2c28d4f7683b7b5d2348df7314e/lee/state_machine/core/src/execution_state.rs#L1176).
 
+**Stable 0.4.0 and 0.4.1.** The contract above describes the research pin. Stable `SyncMessage` already lets a Token caller attach only selected actor grants on a required delivery. An asynchronous credit promoted into the transaction carries none. Read the credential-mask proposal below against that older baseline. Token's own acknowledgment and amount checks remain application decisions. [Synchronous messages](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/core/src/program/mod.rs#L346-L381) · [Grant attachment and promotion](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/core/src/execution_state.rs#L1477-L1528) · [Updated callback example](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-Improvements#example--require-a-callback-while-limiting-its-authority)
+
 ## 1. Immediate delivery with restricted authority
 
 Separate delivery, inherited grants and available credentials allows you to require a callback to execute now without granting you the broad authority of the transaction.

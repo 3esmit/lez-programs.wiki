@@ -35,6 +35,8 @@ The SDK and IDL should emphasize this distinction more clearly, even if compatib
 | Async to an eligible private destination without promotion | Becomes a mailbox publication if publication validation succeeds. | Sending and receiving occur in separate transactions. |
 | Omitted public destination | Not a general deferred-public-call mechanism. | Declare required public participants and satisfy admission rules. |
 
+**Stable 0.4.0 and 0.4.1.** In the immediate async rows above, the promoted delivery carries an empty grant set and no PDA seeds, even when the transaction signer holds the destination actor. The credit handler can authenticate the sending actor. [Promotion](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/core/src/execution_state.rs#L1504-L1528) · [Stable actor grants](https://github.com/3esmit/lez-programs/wiki/LEZ-Authority-and-Privacy)
+
 Sources: [delivery order][scheduling-code], [public declarations][public-context], [account admission][admission-code], [publication validation][publication-code].
 
 ```mermaid

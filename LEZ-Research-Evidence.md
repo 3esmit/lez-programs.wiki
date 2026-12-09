@@ -1,6 +1,6 @@
 # Research method, sources, and limits
 
-Use LEZ **`v0.4.0-rc3` at `bafd07be`** for runtime findings. Use the revision listed beside each application result to reproduce that fixture. The two pinned runtime histories diverge. [rc3 runtime baseline](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3) · [Official prerelease](https://github.com/logos-blockchain/logos-execution-zone/releases/tag/v0.4.0-rc3)
+Use LEZ **`v0.4.0-rc3` at `bafd07be`** for the original runtime findings. Use the revision listed beside each application result to reproduce that fixture. The two pinned runtime histories diverge. [rc3 runtime baseline](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3) · [Official prerelease](https://github.com/logos-blockchain/logos-execution-zone/releases/tag/v0.4.0-rc3)
 
 ## How the study reached its conclusions
 
@@ -10,6 +10,17 @@ Use LEZ **`v0.4.0-rc3` at `bafd07be`** for runtime findings. Use the revision li
 4. For each proposal, identify the missing guarantee, its enforcement point, and a test that could disprove the design. Treat structural advantages and measured costs separately.
 
 The original architecture report and its companion preserve the earlier findings. The companion traces proposals back to their motivation. The consolidation record identifies corrections to claims about authorization, deferred delivery, fees, and private execution. [Architecture report](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Architecture-Report) · [Actor protocol roadmap](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Protocol-Roadmap) · [Historical runtime evidence](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-History#historical-runtime-evidence) · [Consolidation record](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-History#corrections-and-limits)
+
+## Mixed execution on the 0.4.1 testnet
+
+The stable release comparison covers 53 commits and 121 changed files from `a255b42c` to `34782113`. For reproduction, use the tagged privacy circuit, system program binaries and prebuilt sequencer database with its matching circuit ID. The source tests for cross-zone signatures, note decryption, loader limits and follower startup describe the release checks. The testnet observations below come from the separate mixed-transaction study on Logos Blockchain 0.4.2. [Release diff](https://github.com/logos-blockchain/logos-execution-zone/compare/v0.4.0...v0.4.1) · [Rebuilt artifacts and fixture](https://github.com/logos-blockchain/logos-execution-zone/commit/7b6b396a6) · [Stable release comparison](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3#what-changed-from-stable-040-to-041) · [Tested revisions](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Pull-Requests)
+
+| LEZ block | Observed actor operation | What it establishes |
+| --- | --- | --- |
+| 10052 | A private visitor and a public tally ran the same counter guest. Both went from zero to one. | One empty increment message crossed to the public tally. The proof verified with development mode disabled. The seven padded private actions represent one visit. [Recorded deliveries and fees](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Transaction-Flow) · [Proof verification](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Zero-Knowledge-Proof) |
+| 10083 | A public AMM pool exchanged 1 RTA from a private holding for 0.969653552020704298 RTB paid into another private holding. | The three proven crossings matched at inclusion. The public signer paid the network fee. The output arrived in the same transaction, with zero durable publications and zero recovery bindings. [Recorded deliveries and fees](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Transaction-Flow) |
+
+The study individually verified the private proofs for the visit, initialization of each of the two holdings, funding the input holding and the swap, five in all. The AMM used the existing deployed interface. The six historical fork scenarios and their rc3 test counts below describe separate fixtures. [Proof verification](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Zero-Knowledge-Proof) · [Tested revisions](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Pull-Requests)
 
 ## What the records establish
 

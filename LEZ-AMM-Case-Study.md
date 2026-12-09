@@ -30,6 +30,12 @@ A second check ran each fork’s AMM scenarios through rc3’s `WholeExecution`.
 
 Equivalent execution of all six fork guest suites on rc3 remains unverified. [rc3 validation details](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3)
 
+## Mixed swap on LEZ 0.4.1
+
+In testnet block 10083 the public pool requested a transfer from the trader's private RTA holding and passed its actor grant. The private holding credited the public input vault. The public output vault credited a second private holding. These were the three crossings. The wallet promoted the payout into the transaction, so the trader received the exact RTB output without a later claim. The public messages disclosed the amounts. [Recorded deliveries and fees](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Transaction-Flow) · [Tested revisions](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Pull-Requests)
+
+For this route a minimum-output check and a matching boundary are two separate conditions. The sequencer prices the trade against live reserves. Even a better price can change the exact credit bytes promised to the private recipient. A program that needs a variable payout can publish a durable credit for later collection, as illustrated by the separate live-payout fixture. [Public state at inclusion](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Properties) · [Deferred payout tests](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/integration_tests/tests/async_payouts.rs)
+
 ## Follow one withdrawal
 
 Suppose the pool records 1,000,000 A and 2,000,000 B. Token reports 1,414,213 LP shares. A user wants to redeem 10,000 shares.

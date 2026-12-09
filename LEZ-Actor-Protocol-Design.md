@@ -34,6 +34,8 @@ An internal ledger makes a different promise. One application holds the assets a
 
 A further proposal lets the user sign an intent with limits, a recipient, and an expiry. A separate solver can search for a plan. The executing program must match the plan to the intent, check spending authority, and prevent replay. The solver can learn the limits it receives. The intent alone gives no guarantee that the solver will find or submit a plan. [Intents and persistent rights](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Research#3-intents-scripts-and-persistent-rights)
 
+**LEZ 0.4.1.** A transaction signature already binds its signing zone. A program that accepts a separately signed intent still defines and checks that intent’s actor, amount, expiry and single-use rule. The runtime verifies the transaction signers against the head state’s zone. [Signed transaction digest](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/src/transaction_message.rs) · [Ledger authentication](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/src/validated_state_diff/mod.rs)
+
 ## Bound the work and test its order
 
 Set limits on the number of actors, call depth, read rounds, and bytes the application saves between invocations. The public executor shares its cycle budget across the transitions of a transaction. [rc3 execution budget](https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lee/state_machine/src/validated_state_diff/mod.rs#L104-L122) Repeatedly encoding a growing continuation can cost more than the individual replies suggest.

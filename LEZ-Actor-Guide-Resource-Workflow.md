@@ -148,7 +148,9 @@ The executor processes synchronous siblings before promoted asynchronous deliver
 
 For immediate public delivery, declare the exact destination actor and satisfy admission for its account. Private delivery requires valid promotion. If the public sender leaves a credit for later collection, publication requires a recovery binding for the destination. Publication alone says nothing about acceptance. [Execution engine][execution-full], [publication validation][publication-code].
 
-Promoted asynchronous increases drop inherited PDA grants and retain independent transaction credentials. A destination must authenticate Ledger's credit message under its own protocol. The buffer grant applies to the debit. It does not convey authority to spend the destination's units. [Async authority reset][async-auth-code], [receiver authorization][authorization-guide].
+On rc3, promoted asynchronous increases drop inherited PDA grants and retain independent transaction credentials. A destination must authenticate Ledger's credit message under its own protocol. The buffer grant applies to the debit. It does not convey authority to spend the destination's units. [Async authority reset][async-auth-code], [receiver authorization][authorization-guide].
+
+**Stable 0.4.0 and 0.4.1.** The promoted increase carries no grants. Ledger must pass the required grant or seed on the synchronous debit. The destination still checks Ledger as the sender of the increase. [Grant attachment and promotion](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/core/src/execution_state.rs#L1477-L1528)
 
 Depth-first execution completes each subtree before the next sibling. [Execution engine][execution-full]. The final `Complete` must require:
 

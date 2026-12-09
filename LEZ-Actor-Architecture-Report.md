@@ -8,6 +8,8 @@ An important versioning caveat comes before the architecture discussion. This re
 
 The original release search recorded **`v0.4.0-rc1`** at `1806e87` and found no final `v0.4.0` release. GitHub also dates the [rc3 prerelease](https://github.com/logos-blockchain/logos-execution-zone/releases/tag/v0.4.0-rc3) to 11 November 2026. The analysis below uses its stated source revision. The project itself documents that tags represent releases. It also documents that it does not promise backward compatibility during the current phase.
 
+**Stable release note.** The later tags are `v0.4.0` (`a255b42c`) and `v0.4.1` (`34782113`). For the stable handler contract, use explicit actor grants when following this report’s callback and hybrid examples. [Stable release comparison](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3#what-changed-from-stable-040-to-041) · [Stable actor grants](https://github.com/3esmit/lez-programs/wiki/LEZ-Authority-and-Privacy)
+
 Therefore, “LEZ 0.4.0” in this report means the 0.4 actor API generation. Claims about runtime semantics refer specifically to `616256b9…`, unless stated otherwise. [Release history][releases], [Version policy][version-policy].
 
 The central architectural comparison is with Erlang, Akka/Pekko, Orleans, Actix, and LabVIEW Actor Framework. **A mental model for LEZ should not assume a persistent mailbox per actor and an autonomous task consuming it.**

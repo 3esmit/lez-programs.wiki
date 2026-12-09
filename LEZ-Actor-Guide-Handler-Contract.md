@@ -23,6 +23,8 @@ An invocation consumes these input fields:
 | `pre_state` | This actor's current state, including earlier staged changes in this transaction. |
 | `message` | Payload bytes to decode according to the application protocol. |
 
+**Stable 0.4.0 and 0.4.1.** The rc3 field in the table becomes a method, `input.is_authorized()`, that tests membership of the receiving actor in `input.grants`. A caller can lend a held destination grant with `SyncMessage::with_lent_grant`. [Message and handler types](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/core/src/program/mod.rs#L346-L451)
+
 A transaction-authored synchronous root has `from: None`. When a stored message is the root, its recipient sees `Some(original_sender)`. A private transaction can also process claims before its main root. Each claim carries the original sender. An actor without stored state receives an empty `pre_state`. [Input contract][input-code] · [Entry construction][root-code].
 
 The handler returns a `Response`:

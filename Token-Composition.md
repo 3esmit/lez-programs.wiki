@@ -10,6 +10,8 @@ See the [concrete examples and code](https://github.com/3esmit/lez-programs/wiki
 
 See the [AMM comparison table](https://github.com/3esmit/lez-programs/wiki/AMM-Alternatives-Comparison) for the five alternatives and their scope. The [concrete AMM examples](https://github.com/3esmit/lez-programs/wiki/Token-Composition-Concrete-Examples#amm-implementations-in-the-fork) link all six fork PRs and their code.
 
+**Stable releases.** When adapting these branches to 0.4.1, sign for the target zone and authorize the target holding on each synchronous debit request through a held grant or an applicable PDA seed. A separate testnet swap demonstrates the existing AMM interface with two private holdings. [Stable release comparison](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3#what-changed-from-stable-040-to-041) · [Mixed swap](https://github.com/3esmit/lez-programs/wiki/LEZ-AMM-Case-Study#mixed-swap-on-lez-041)
+
 ## Published Branches for comparison
 
 | Branch | Content | Tests passed |

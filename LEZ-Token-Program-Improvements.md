@@ -20,6 +20,8 @@ A `Burn` debits an authorized holding. A separate internal message tells its def
 
 LEZ stages the Token actor’s state before it processes child messages. It processes synchronous children first. A promoted asynchronous credit keeps applicable transaction credentials and drops inherited grants. The executor uses the same ordering in both revisions. Token’s callback acknowledgment and exact-state commands belong to separate guest prototypes. Port each prototype before claiming rc3 integration coverage. [rc3 ordering and promotion](https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lee/state_machine/core/src/execution_state.rs#L1334-L1402) · [rc3 handler inputs](https://github.com/logos-blockchain/logos-execution-zone/blob/bafd07be0701398f9bc435f73ab05e9a7936c301/lee/state_machine/core/src/program/mod.rs#L371-L406)
 
+**Stable 0.4.0 and 0.4.1.** A Token debit requested by another actor can use an explicit grant over the source holding. The promoted credit carries no grant to spend from the destination. The receiving handler still checks the credit's sender and token definition. The 0.4.1 testnet swap exercised this distinction with a public pool and two private holdings. [Grant attachment and promotion](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/core/src/execution_state.rs#L1477-L1528) · [Recorded deliveries and fees](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Transaction-Flow)
+
 ## Match the interface to the caller’s requirement
 
 | Caller requirement | Suggested Token interface | Evidence |

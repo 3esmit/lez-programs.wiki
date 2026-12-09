@@ -79,6 +79,8 @@ For commands restricted to a directly authored root, check authorization and `in
 
 RC3 can also run a separate native fee transfer after the application root. Its private payer must supply a witness with the authorization key. When that witness permits only fee payment, only the fee entry receives the payer's authority. Do not infer permission for an application debit from the choice of fee payer. [Fee entry authority][fee-entry-code].
 
+**Stable 0.4.0 and 0.4.1.** The account-wide credential in the rc3 example above is historical. A root signer selects full actors. A grant can reach a synchronous descendant when the caller passes it on, or a seed can authorize the target PDA. A promoted asynchronous delivery starts with no grants. In 0.4.1 the ledger also checks a transaction signature against its zone. [Stable actor grants](https://github.com/3esmit/lez-programs/wiki/LEZ-Authority-and-Privacy) · [Stable release comparison](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3#what-changed-from-stable-040-to-041)
+
 ## Limit PDA grants to the required capability
 
 `Delivery` carries `inherited_authorizations`, an inheritance indicator, and `pda_seeds`. The runtime derives authorization from the call context. [Execution engine][execution-full].

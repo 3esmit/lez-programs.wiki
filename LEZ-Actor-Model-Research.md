@@ -4,6 +4,8 @@
 
 This guide targets LEZ **`v0.4.0-rc3` (`bafd07be`)**. Start with the release behavior and the changes that affect older examples. [rc3 runtime baseline](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3)
 
+**Stable release update.** The comparison from `v0.4.0` (`a255b42c`) to `v0.4.1` (`34782113`) covers zone-bound signatures, private-note recovery and deployment limits. Both stable tags already use explicit actor grants. The counter and AMM swap supply separate 0.4.1 testnet evidence for mixed execution. [Stable release comparison](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3#what-changed-from-stable-040-to-041) · [Authority and privacy](https://github.com/3esmit/lez-programs/wiki/LEZ-Authority-and-Privacy) · [Testnet evidence](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence#mixed-execution-on-the-041-testnet)
+
 A LEZ actor has an address, a program, and state. During a transaction, one actor can ask another actor to act. The receiver can accept the request, reject it, change its own state, or send another message. These choices also apply to inventory, identity, and other programs that handle no tokens.
 
 ## Findings
@@ -13,7 +15,7 @@ A LEZ actor has an address, a program, and state. During a transaction, one acto
 3. **Authority and privacy depend on the message path.** A sender address, a signature, and a grant answer different questions. A private caller can disclose data when it sends a message to a public actor. [Authority, disclosure, and delayed delivery](https://github.com/3esmit/lez-programs/wiki/LEZ-Authority-and-Privacy)
 4. **Many improvements belong in programs and tools.** A guest helper can check a reply and its expected phase. A wallet can identify required participants. A guarantee that restricts every descendant call requires a rule that LEZ itself enforces. [Tooling proposals](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Tools-and-Wallets) · [Runtime proposals](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-Improvements)
 
-**Design conclusion.** Keep state changes with the actor that owns the state. First standardize how programs version messages, check senders, and complete operations. Test a runtime change when several independent programs need a guarantee that one program cannot enforce. Immediate delivery with restricted authority is one such candidate. [Original actor roadmap](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Protocol-Roadmap#recommended-order-of-work) · [Runtime improvements](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-Improvements)
+**Design conclusion.** Keep state changes with the actor that owns the state. First standardize how programs version messages, check senders, and complete operations. Test a runtime change when several independent programs need a guarantee that one program cannot enforce. On rc3, immediate delivery with restricted authority was one such candidate. On both stable tags a caller can already require synchronous delivery and choose which actor grants to attach. [Stable grant rules](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/core/src/program/mod.rs#L346-L381) · [Original actor roadmap](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Protocol-Roadmap#recommended-order-of-work) · [Runtime improvements](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-Improvements)
 
 ## Read the research
 
@@ -33,7 +35,7 @@ Four AMM branches use the existing Token interface. Two use separate Token exten
 
 ## Scope and method
 
-The runtime target is the rc3 prerelease. The earlier research and fork guests used a separate revision, `616256b9`. SPEL at `c90ca0bc` pins rc3. [Release comparison](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3)
+The original runtime target is the rc3 prerelease. The earlier research and fork guests used a separate revision, `616256b9`. SPEL at `c90ca0bc` pins rc3. [Release comparison](https://github.com/3esmit/lez-programs/wiki/LEZ-Runtime-rc3)
 
 The rc3 core passed 196 library tests, including 74 executor tests. At program revision `c8c7b34b`, 63 Token library tests passed. The guest runs passed 21 Token tests and 16 AMM tests. The AMM used the actual time-weighted average price (TWAP) oracle and clock in development mode. Across the six fork variants, 116 native AMM scenario runs passed on the rc3 executor. The total includes shared cases. Full rc3 guest runs of the six variants remain open. [Test scope and results](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence#what-ran-on-rc3)
 

@@ -384,6 +384,8 @@ LEZ design work is necessary if an application needs any of the following guaran
 - Continuation storage that exists only for the current transaction.
 - Proof-backed reads of staged public state.
 
+**Stable release update.** The list above uses rc3. Stable 0.4.0 and 0.4.1 already let a sender require synchronous delivery with an empty grant set and no PDA seeds. A 0.4.1 client should show the signing zone and the exact actor grants the root receives, including the program when one account holds several actor states. [Stable handler types](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/core/src/program/mod.rs#L346-L451) · [Wallet signing and mixed sends](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Tools-and-Wallets#sign-and-submit-on-lez-041)
+
 Public planning and simulation can ship independently. Private or hybrid execution requires separate wallet and prover work. [LEZ messaging][lez-messages] · [Runtime proposals][runtime-proposals]
 
 [spel-branch]: https://github.com/logos-co/spel/tree/refactor/lez-v0.4.x

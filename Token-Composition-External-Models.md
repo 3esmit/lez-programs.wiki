@@ -126,6 +126,8 @@ CPI allows passing reduced account privileges and prevents expansion beyond what
 
 In the examined LEZ, `is_authorized` combines credentials and grants. Remove grants in the promotion of a message does not eliminate transaction credentials. Therefore, copying the expression “CPI without signer” does not reproduce your guarantee. [LEZ authorisation](https://github.com/logos-blockchain/logos-execution-zone/blob/616256b9c9efd2c28d4f7683b7b5d2348df7314e/lee/state_machine/core/src/execution_state.rs#L1321).
 
+**Stable 0.4.0 and 0.4.1.** A promoted LEZ message starts without grants. For a synchronous child, the caller selects the held actor grants it will pass and can supply applicable PDA seeds. This changes the permission comparison above. [Stable executor](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/core/src/execution_state.rs#L1477-L1528)
+
 Solana also uses a shared return buffer. An internal call can overwrite it; the API identifies the program that wrote the data. The caller needs to verify origin without assuming that the return came from the direct recipient. [Return date](https://solana.com/docs/core/cpi/cpi-cost-model#return-data).
 
 For LEZ, this favors results linked to the stage/call, to the full actor, to the deployment and to the schema. A global `last_return_data` would be insufficient. The synchronization of CPI accounts also does not correspond to recalling a guest LEZ with its state: variables from the previous Rust stack do not survive. [ABI of actors](https://github.com/logos-blockchain/logos-execution-zone/blob/616256b9c9efd2c28d4f7683b7b5d2348df7314e/lee/state_machine/core/src/program/mod.rs#L371).

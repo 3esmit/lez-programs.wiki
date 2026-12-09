@@ -28,6 +28,8 @@ The Token adds `TransferAndCallAtomic`, delivers `TokensReceived` and requires c
 
 Transaction credentials remain available: this interface is not a module sandbox. Receiving authorization uses exact account and deployment. `data` is requester input. The example callback spends only from its own PDA, within the amount received.
 
+**Stable 0.4.0 and 0.4.1.** The preceding credential rule applies to the tested fork. With stable actor grants, a synchronous Token callback can carry only the held grants Token attaches and authority from applicable seeds. Its promoted asynchronous credit carries no grants. The fork still needs its acknowledgment to establish that the destination finished the required work. [Grant attachment and promotion](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/state_machine/core/src/execution_state.rs#L1477-L1528) · [Stable actor grants](https://github.com/3esmit/lez-programs/wiki/LEZ-Authority-and-Privacy)
+
 ## Protocol continuations
 
 Current branch: `examples/token-composition`.

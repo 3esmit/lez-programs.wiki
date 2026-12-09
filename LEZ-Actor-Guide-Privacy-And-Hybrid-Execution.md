@@ -58,6 +58,8 @@ The executor filters private authority at certain boundaries. Crossing into publ
 
 Inherited private grants remain outside public disclosure and use the private execution context. A predicted private grant is not itself public authority. A boundary crossing gives no arbitrary permission to a public subtree. [Private authorization handling][private-grants-code].
 
+**Stable 0.4.0 and 0.4.1.** A public actor can receive authority over a private actor under its presented address. The executor checks each grant the sender attaches, and replay checks those grants as part of the ordered delivery. In 0.4.1 the encrypted state produced by the private call also binds its keystream to the post-state commitment. The visible public payload still determines what observers learn. [Stable actor grants](https://github.com/3esmit/lez-programs/wiki/LEZ-Authority-and-Privacy) · [Circuit output](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lee/privacy_preserving_circuit/src/output.rs)
+
 ## Track what each data path reveals
 
 | Data path | What the protocol exposes |
