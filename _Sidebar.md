@@ -11,4 +11,15 @@
 - [AMM alternatives](https://github.com/3esmit/lez-programs/wiki/LEZ-AMM-Case-Study)
 - [Evidence and reproduction](https://github.com/3esmit/lez-programs/wiki/LEZ-Research-Evidence)
 - [Slides and speaker notes](https://github.com/3esmit/lez-programs/wiki/LEZ-Actor-Presentation)
-- [LEZ 0.4.1 mixed private transactions](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Transactions)
+
+**[LEZ 0.4.1 Mixed Private Transactions](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Transactions)**
+
+- [Private transaction basics](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Basics)
+- [Actors and state in a mixed transaction](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-How-It-Works)
+- [A mixed transaction from wallet to block](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Transaction-Flow)
+- [What the zero-knowledge proof guarantees](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Zero-Knowledge-Proof)
+- [What an observer can see across systems](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Comparisons)
+- [What mixed transactions make possible](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Properties)
+- [Weak points and limits](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Weak-Points)
+- [Read the mixed_counter example](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Mixed-Counter-Code)
+- [Pull requests and code status](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Pull-Requests)
