@@ -20,9 +20,9 @@ A **zero-knowledge proof** lets someone check a statement about hidden data with
 
 | Analogy | Picture the visit | Where the analogy stops |
 | --- | --- | --- |
-| **caixa mágica (magic box)** | The private account is a box the wallet can open, read, and update according to the program. | The ledger has no publicly labeled box whose contents can be followed over time. It records commitments to versions of the account. |
-| **bilhete selado (sealed note)** | After the visit, the wallet finds the note addressed to it during synchronization, decrypts it, and reads the new tally. | Sealing protects the contents. Observers still see a note appear and can measure its ciphertext length. |
-| **recibo invisível (invisible receipt)** | The venue can check that the visitor followed the rule without opening the box. | The proof itself is visible and verifiable. The hidden part is the private input. Anything the program puts in a public message can be read. |
+| **magic box** | The private account is a box the wallet can open, read, and update according to the program. | The ledger has no publicly labeled box whose contents can be followed over time. It records commitments to versions of the account. |
+| **sealed note** | After the visit, the wallet finds the note addressed to it during synchronization, decrypts it, and reads the new tally. | Sealing protects the contents. Observers still see a note appear and can measure its ciphertext length. |
+| **invisible receipt** | The venue can check that the visitor followed the rule without opening the box. | The proof itself is visible and verifiable. The hidden part is the private input. Anything the program puts in a public message can be read. |
 
 The **privacy boundary** is where a message passes between private and public execution. A **mixed transaction** changes state on both sides. In the visit, the public program already knows how to add one. The request can therefore have an empty payload, meaning zero bytes of message content. Observers still see that the request was delivered.
 
