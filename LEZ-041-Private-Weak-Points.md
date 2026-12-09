@@ -9,7 +9,7 @@ In LEZ block **10083**, an observer could see which pool traded, when the trade 
 | Public root and context, program claims, validity window, public state changes, fees, and inclusion time | A distinctive pool, amount, or public fee payer can link activity even when the private actors use fresh aliases. |
 | Boundary messages, including their order and payloads | A private root’s payload stays private only to the extent that the program keeps it off the boundary. Copying a real account ID into a message field exposes it even if the sender uses an alias. |
 | Aliases and recovery bindings | Reusing an alias links operations that name it. A recovery binding publicly associates an address with an encrypted note. |
-| Durable publications | Clear publication exposes the sender, destination, and body. A public handler emits clear durable messages. Private execution can also seal a message body under the recipient’s keys. |
+| Durable publications | Clear publication exposes the sender, destination, and body. A public handler emits clear durable messages. Settlement requires a recovery binding for the clear destination, either already recorded or supplied in the same transaction. Private execution can also seal a message body under the recipient’s keys. |
 | Commitments, nullifiers, and encrypted notes | Observers see these records appear. The reference wallet pads ciphertext to at least 512 bytes. Larger ciphertexts reveal their length. |
 | Private action slots | The reference wallet pads to seven private actions. LEZ allows eight, including message claims. The counter transaction’s seven slots cannot be read as a count of visits or people. |
 

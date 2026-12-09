@@ -9,7 +9,7 @@ Follow one update to an existing private account. The wallet needs its previous 
 ```mermaid
 flowchart TD
     W["Previous state in the wallet"] --> E["Private handler executes"]
-    M["Evidence for the previous commitment"] --> E
+    M["Evidence for the previous commitment"] --> P
     E --> P["Proof of the update and its boundary messages"]
     P --> S["Sequencer verifies and runs public handlers"]
     L["Current public state at inclusion"] --> S
@@ -22,7 +22,7 @@ The old commitment remains in the record. The nullifier lets the sequencer rejec
 
 ## Who takes part in the swap?
 
-An **automated market maker (AMM)** is a program that quotes exchanges using token reserves. A **liquidity provider** supplies assets to a pool and receives a share. The **trader** exchanges one asset for the other. Here the pool and its vaults are public, and the trader’s two token holdings are private. The arrows show which actors take part and what the sequencer executes.
+An **automated market maker (AMM)** is a program that quotes exchanges using token reserves. A **liquidity provider** supplies assets to a pool and receives a share. The **trader** exchanges one asset for the other. Here the pool and its vaults are public, and the trader’s two token holdings are private. The wallet prepares the private token updates. The numbered arrows show the three messages that cross between private and public actors, in delivery order. The other arrows show participants and their roles.
 
 ```mermaid
 flowchart TD
@@ -31,9 +31,11 @@ flowchart TD
     W -->|submits proof and public request| S["LEZ sequencer"]
     F["Trader public account: fee signer"] -->|authorizes fee| S
     S -->|executes at inclusion| P["Public AMM pool"]
-    P --> A["Public RTA vault"]
-    P --> B["Public RTB vault"]
-    P --> H["Public protocol fee holding"]
+    P -->|1. Request transfer of 1 RTA| I
+    I -->|2. Credit input| A["Public RTA vault"]
+    P -->|request payout| B["Public RTB vault"]
+    B -->|3. Credit exact output| O
+    A -->|pay protocol share in RTA| H["Public protocol fee holding"]
     P --> T["Public TWAP oracle tick"]
     C["Public clock actor"] -->|supplies time| T
 ```

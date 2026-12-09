@@ -6,11 +6,11 @@ A **blockchain** records accepted transactions in ordered groups called blocks. 
 
 ## Two ways to keep an account
 
-| | Public account | Private account |
+| Question | Public account | Private account |
 | --- | --- | --- |
 | Where can the state be read? | The network exposes the account’s program state. Anyone can read the public tally. | The wallet can read the account contents. The network records cryptographic evidence of the state. |
 | Who runs the update? | The sequencer, the component that processes transactions for inclusion in a block. | The wallet runs the participating private program and produces a proof for the sequencer. |
-| What can an observer inspect? | The public actor, its state change, and its public messages. | Commitments, encrypted notes, and markers for consumed state. Messages sent to public actors are visible. |
+| What can an observer inspect? | The public actor, its state change, and its public messages. | Commitments, encrypted notes, and markers for consumed state. Messages crossing between public and private actors are visible in both directions. |
 
 A **commitment** binds the wallet to a particular version of the account while hiding its contents. An **encrypted note** carries the new state in a form the receiving wallet can decrypt. When the wallet uses an existing version, a **nullifier** marks that version as spent. The network can detect a repeated nullifier without publishing the account’s tally.
 

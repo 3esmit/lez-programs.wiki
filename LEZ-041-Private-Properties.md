@@ -2,7 +2,7 @@
 
 ## A private rule can produce a public effect
 
-The counter illustrates the property in its smallest form. In a fully public implementation that stores both tallies in readable state, anyone can query the visitor’s count. In the mixed implementation, the wallet proves that the visitor authorized the call and that the private program incremented the personal tally. The public handler receives only the increment request. A single successful transaction records both effects. The program counts repeat visits as well as first visits.
+The counter illustrates the property in its smallest form. In a fully public implementation that stores both tallies in readable state, anyone can query the visitor’s count. In the mixed implementation, the wallet proves that the visitor authorized the call and that the private program incremented the personal tally. The public handler sees the sender’s blinded address and an increment request with an empty payload. A single successful transaction records both effects. The program counts repeat visits as well as first visits.
 
 ## Private holdings can trade against shared liquidity
 

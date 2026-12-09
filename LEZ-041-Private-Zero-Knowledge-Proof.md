@@ -12,13 +12,13 @@ The **circuit** is the computation whose rules the proof enforces. On LEZ 0.4.1,
 | --- | --- | --- |
 | Where could the private update start? | Membership of the previous commitment for an existing account, or the initialization conditions for a new one. | The claimed commitment root is acceptable, new commitments are fresh, and nullifiers have not already been used. |
 | Which code acted, with whose authority? | The participating private handlers executed under the claimed program images and applicable grants. Each resulting private transition follows that code. | Program-image claims, transaction authorizations, signer sequence numbers, and the validity window. |
-| What did the execution produce? | Private actions, including commitments to updated state and its encrypted notes, are bound to the execution. The public context and ordered boundary are bound to the same proof. | Public handlers execute against current public state. Each actual boundary delivery must match its proven position and contents. |
+| What did the execution produce? | The proof binds the private actions to the execution, including each updated account’s new commitment, encrypted note, and nullifier for the consumed state. The public context and ordered boundary are bound to the same proof. | Public handlers execute against current public state. Each actual boundary delivery must match its proven position and contents. |
 
 The boundary records direction, sender and receiver actors, exact message bytes, grants, seeds, and where a nested call’s deliveries end. This is why the counter can leave its payload empty, yet a change to a single byte in the swap’s synchronous payout can invalidate that delivery. The public result comes from executing the public program at inclusion. A valid private proof alone cannot guarantee inclusion or a particular live price.
 
 ## What was checked in practice
 
-The local counter integration test used development receipts to exercise execution and settlement. The separate testnet transaction in block **10052** carried a **223,047-byte** proof that verified locally with development mode disabled. It contained one crossing and seven private actions after wallet padding. The single visit explains both tally changes. The seven action slots do not count seven visitors.
+The local counter integration test used development receipts to exercise execution and settlement. The separate testnet transaction in block **10052** carried a **223,047-byte** proof that verified locally with development mode disabled. The transaction contained one crossing and seven private actions after wallet padding. The single visit explains both tally changes. The seven action slots do not count seven visitors.
 
 Across the run, five transactions had independently verified private proofs: the visit, initialization of each of the two token holdings, funding of the input holding, and the swap. Each proof belongs to its own transaction. [LEZ 0.4.1 privacy circuit](https://github.com/logos-blockchain/logos-execution-zone/tree/347821138182b9daf09b5a8472ef003d959f51b2/lee/privacy_preserving_circuit)
 
