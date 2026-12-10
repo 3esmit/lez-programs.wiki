@@ -23,6 +23,8 @@ A wallet can execute private actors only when it has their required witnesses. T
 
 A public party can publish a credit for later collection, but it cannot force a private recipient to collect it. Applications that need to know when the recipient’s private balance changes must account for that second transaction.
 
+An expired entry can block later updates even when the queue has a cap. [Pending updates to a private account](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Async-Pending-Updates)
+
 ## Tool and test limits
 
 - On 0.4.1, the generic wallet CLI program call is public. Its native transfer supports private accounts. For program calls with private actors, `spel` 0.8.1 supports the wallet proof path. The worked examples used wallet clients.

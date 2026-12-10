@@ -16,7 +16,8 @@ This guide follows two transactions on **LEZ 0.4.1**, on the **Logos Blockchain 
 | 6 | [Properties of mixed transactions](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Properties) | Which private rules can produce public effects? |
 | 7 | [Weak points and limits](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Weak-Points) | What can leak, fail, or require a later transaction? |
 | 8 | [The mixed_counter source](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Mixed-Counter-Code) | Where do the guest, wallet client, and integration test implement the visit? |
-| 9 | [Pull requests and code status](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Pull-Requests) | Which code was proposed, and which deployed program did the swap use? |
+| 9 | [Pending updates to a private account](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Async-Pending-Updates) | How can producers post updates while the owner is offline, and who can reclaim them? |
+| 10 | [Pull requests and code status](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Pull-Requests) | Which code was proposed, and which deployed program did the swap use? |
 
 The counter example is [pull request #17](https://github.com/3esmit/lez-programs/pull/17), from `research/private-mixed-example-20261208` into `refactor/lez-v0.4.x`. For the swap, a client called the existing AMM. Comparing `programs/amm` on the research branch with base commit `73b901ef` shows no difference. No AMM pull request was opened because there were no AMM changes.
 

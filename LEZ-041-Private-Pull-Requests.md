@@ -14,6 +14,8 @@
 
 The guest unit test checked an increment from 41 to 42. The local integration test checked two authorized visits followed by an unauthorized attempt. The public testnet accepted the normal proof for the visit in LEZ block 10052. [Read the three source files and test explanation](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Mixed-Counter-Code).
 
+The `private_inbox` example extends the track with a public queue and owner-proven batches. [Example and pull request](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Async-Pending-Updates)
+
 ## Why there is no AMM pull request
 
 The private swap was a **client operation against the existing deployed AMM**. Comparing `programs/amm` on `research/private-mixed-example-20261208` with its base commit `73b901ef` shows no difference. No AMM pull request was opened because there were no AMM changes. [AMM source at the base commit](https://github.com/3esmit/lez-programs/tree/73b901efa04129614f659b60445b2a787d6b6e6a/programs/amm)

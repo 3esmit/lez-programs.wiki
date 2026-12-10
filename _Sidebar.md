@@ -22,4 +22,5 @@
 - [What mixed transactions make possible](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Properties)
 - [Weak points and limits](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Weak-Points)
 - [Read the mixed_counter example](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Mixed-Counter-Code)
+- [Pending updates to a private account](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Async-Pending-Updates)
 - [Pull requests and code status](https://github.com/3esmit/lez-programs/wiki/LEZ-041-Private-Pull-Requests)
